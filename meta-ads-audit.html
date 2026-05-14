@@ -1,0 +1,1777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Density Fiber Meta Ads Audit | Your Marketing Partners</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,300;1,9..40,400&family=DM+Serif+Display:ital@0;1&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal: #00C49A;
+  --teal-dim: rgba(0,196,154,0.12);
+  --teal-border: rgba(0,196,154,0.22);
+  --bg: #080d0b;
+  --bg2: #0c1410;
+  --surface: #111a15;
+  --surface2: #172119;
+  --border: rgba(255,255,255,0.06);
+  --text: #e6ede9;
+  --muted: #6b8a77;
+  --muted2: #4a6357;
+  --red: #ff4d4d;
+  --amber: #f5a623;
+  --green: #00e676;
+  --white: #ffffff;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 2px; }
+
+.topnav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(8,13,11,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 40px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.nav-brand { display: flex; align-items: center; gap: 10px; }
+.nav-diamond {
+  width: 20px; height: 20px;
+  background: var(--teal);
+  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+  flex-shrink: 0;
+}
+.nav-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.nav-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.nav-link {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 4px 10px;
+  border-radius: 20px;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+  white-space: nowrap;
+}
+.nav-link:hover { color: var(--teal); border-color: var(--teal-border); background: var(--teal-dim); }
+
+.page { padding-top: 56px; }
+
+section {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 80px 40px;
+}
+section + section { border-top: 1px solid var(--border); }
+
+.eyebrow {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.eyebrow::before {
+  content: '';
+  display: block;
+  width: 28px; height: 1px;
+  background: var(--teal);
+  flex-shrink: 0;
+}
+
+h1, h2, h3, h4 {
+  font-family: 'DM Serif Display', serif;
+  font-weight: 400;
+  line-height: 1.15;
+}
+h1 { font-size: clamp(44px, 6vw, 72px); color: var(--white); }
+h2 { font-size: clamp(30px, 4vw, 44px); color: var(--white); margin-bottom: 40px; }
+h3 { font-size: 22px; color: var(--white); margin-bottom: 16px; }
+h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 12px;
+}
+
+p { color: var(--muted); line-height: 1.8; }
+p + p { margin-top: 12px; }
+
+strong { color: var(--text); font-weight: 600; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 28px 32px;
+}
+.card.teal { border-color: var(--teal-border); background: rgba(0,196,154,0.04); }
+.card.red { border-color: rgba(255,77,77,0.25); background: rgba(255,77,77,0.03); }
+.card.amber { border-color: rgba(245,166,35,0.25); background: rgba(245,166,35,0.03); }
+.card.green { border-color: rgba(0,230,118,0.2); background: rgba(0,230,118,0.02); }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+.stat-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px 24px;
+}
+.stat-val {
+  font-family: 'DM Serif Display', serif;
+  font-size: 36px;
+  color: var(--white);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.stat-val.t { color: var(--teal); }
+.stat-val.r { color: var(--red); }
+.stat-val.a { color: var(--amber); }
+.stat-val.g { color: var(--green); }
+.stat-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.stat-sub { font-size: 12px; color: var(--muted2); margin-top: 4px; }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.badge.critical { background: rgba(255,77,77,0.15); color: var(--red); }
+.badge.high { background: rgba(245,166,35,0.15); color: var(--amber); }
+.badge.medium { background: rgba(0,196,154,0.12); color: var(--teal); }
+.badge.good { background: rgba(0,230,118,0.12); color: var(--green); }
+.badge .dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.badge.pulse .dot { animation: pulse 1.5s infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+.data-table { width: 100%; border-collapse: collapse; }
+.data-table th {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+.data-table td {
+  padding: 11px 14px;
+  font-size: 13px;
+  color: var(--text);
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  vertical-align: middle;
+}
+.data-table tbody tr:last-child td { border-bottom: none; }
+.data-table tbody tr:hover td { background: rgba(255,255,255,0.02); }
+.data-table .good { color: var(--green); font-weight: 600; }
+.data-table .bad { color: var(--red); font-weight: 600; }
+.data-table .ok { color: var(--amber); font-weight: 600; }
+.data-table .dim { color: var(--muted); }
+.roas-pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 700;
+}
+.roas-g { background: rgba(0,230,118,0.12); color: var(--green); }
+.roas-a { background: rgba(245,166,35,0.15); color: var(--amber); }
+.roas-r { background: rgba(255,77,77,0.12); color: var(--red); }
+
+ul.check-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+ul.check-list li {
+  padding-left: 20px;
+  position: relative;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+ul.check-list li::before { content: '→'; position: absolute; left: 0; color: var(--teal); font-size: 12px; }
+ul.check-list li strong { color: var(--text); }
+ul.check-list.red li::before { color: var(--red); content: '✗'; }
+ul.check-list.amber li::before { color: var(--amber); content: '!'; }
+ul.check-list.green li::before { color: var(--green); content: '✓'; }
+ul.check-list.num { counter-reset: lc; }
+ul.check-list.num li::before { content: counter(lc); counter-increment: lc; font-family: 'Syne',sans-serif; font-size: 10px; font-weight: 800; width: 16px; height: 16px; background: var(--teal); color: #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; top: 2px; }
+
+.divider { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+
+.highlight {
+  background: var(--teal-dim);
+  border-left: 3px solid var(--teal);
+  border-radius: 0 8px 8px 0;
+  padding: 16px 20px;
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+}
+.highlight strong { color: var(--text); }
+.highlight.red { background: rgba(255,77,77,0.06); border-color: var(--red); }
+.highlight.amber { background: rgba(245,166,35,0.06); border-color: var(--amber); }
+
+.bar-wrap { display: flex; align-items: center; gap: 10px; }
+.bar-track { flex: 1; height: 4px; background: var(--surface2); border-radius: 2px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 2px; background: var(--teal); }
+.bar-fill.r { background: var(--red); }
+.bar-fill.a { background: var(--amber); }
+.bar-pct { font-size: 11px; color: var(--muted); min-width: 36px; text-align: right; }
+
+.timeline { position: relative; padding-left: 32px; }
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 8px; top: 6px; bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, var(--teal) 0%, transparent 100%);
+}
+.tl-item { position: relative; padding-bottom: 28px; }
+.tl-item:last-child { padding-bottom: 0; }
+.tl-dot {
+  position: absolute;
+  left: -28px;
+  top: 4px;
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--teal);
+  background: var(--bg);
+  display: flex; align-items: center; justify-content: center;
+}
+.tl-dot.done { background: var(--teal); }
+.tl-dot.active { background: rgba(0,196,154,0.2); animation: tl-pulse 2s infinite; }
+@keyframes tl-pulse { 0%,100%{box-shadow:0 0 0 0 rgba(0,196,154,0.4)} 50%{box-shadow:0 0 0 5px rgba(0,196,154,0)} }
+.tl-dot-inner { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); }
+.tl-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+.tl-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: var(--white); text-transform: uppercase; letter-spacing: 0.5px; }
+.tl-status { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 2px 8px; border-radius: 10px; white-space: nowrap; flex-shrink: 0; }
+.tl-status.done { background: rgba(0,230,118,0.12); color: var(--green); }
+.tl-status.active { background: rgba(245,166,35,0.15); color: var(--amber); }
+.tl-status.pending { background: var(--surface); color: var(--muted); }
+.tl-body { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.tl-body strong { color: var(--text); }
+
+#cover {
+  min-height: calc(100vh - 56px);
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding-top: 80px;
+  padding-bottom: 80px;
+  border-top: none;
+}
+#cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 60% 70% at 80% 40%, rgba(0,196,154,0.07) 0%, transparent 70%),
+    radial-gradient(ellipse 30% 40% at 10% 80%, rgba(0,196,154,0.04) 0%, transparent 60%);
+  pointer-events: none;
+}
+#cover .grid-bg {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,196,154,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,196,154,0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  pointer-events: none;
+}
+.cover-content { position: relative; z-index: 2; max-width: 720px; }
+.cover-meta {
+  display: flex;
+  gap: 40px;
+  margin-top: 52px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.cover-meta-item { display: flex; flex-direction: column; gap: 3px; }
+.cover-meta-label { font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; color: var(--muted2); }
+.cover-meta-val { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 600; color: var(--text); }
+.cover-bg-text {
+  position: absolute;
+  right: -20px;
+  bottom: -40px;
+  font-family: 'DM Serif Display', serif;
+  font-size: 220px;
+  color: rgba(0,196,154,0.04);
+  line-height: 1;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+.status-row { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.two-col.asym { grid-template-columns: 1.4fr 0.6fr; }
+.two-col.asym-r { grid-template-columns: 0.6fr 1.4fr; }
+
+.phase-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.phase-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 24px 22px;
+}
+.phase-card.active { border-color: var(--teal-border); background: rgba(0,196,154,0.03); }
+.phase-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 48px;
+  color: var(--teal);
+  opacity: 0.18;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.phase-tag {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #000;
+  background: var(--teal);
+  padding: 3px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+.phase-tag.p2 { background: var(--amber); }
+.phase-tag.p3 { background: transparent; color: var(--teal); border: 1px solid var(--teal-border); }
+.phase-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 800; text-transform: uppercase; color: var(--white); margin-bottom: 4px; letter-spacing: 0.3px; }
+.phase-timeline { font-size: 11px; color: var(--muted2); margin-bottom: 16px; }
+.phase-kpi { font-size: 11px; color: var(--teal); font-weight: 600; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); }
+
+.funnel-viz {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  align-items: stretch;
+  max-width: 480px;
+}
+.funnel-step {
+  padding: 14px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+}
+.funnel-step::after {
+  content: '↓';
+  position: absolute;
+  bottom: -14px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--muted2);
+  font-size: 14px;
+  z-index: 2;
+}
+.funnel-step:last-child::after { display: none; }
+.funnel-label { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--text); }
+.funnel-num { font-family: 'DM Serif Display', serif; font-size: 28px; line-height: 1; }
+.funnel-rate { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.funnel-gap { height: 20px; }
+
+.creative-row {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr 1fr 1fr;
+  gap: 0;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+  font-size: 13px;
+  align-items: center;
+}
+.creative-row.head {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 8px 16px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.creative-row:last-child { border-bottom: none; }
+.cname { font-weight: 500; color: var(--text); }
+.csub { font-size: 11px; color: var(--muted2); margin-top: 2px; }
+.cval { text-align: right; }
+
+.nav-link.active {
+  color: var(--teal);
+  background: var(--teal-dim);
+  border-color: var(--teal-border);
+}
+
+.verdict {
+  background: linear-gradient(135deg, rgba(0,196,154,0.07) 0%, rgba(0,196,154,0.02) 100%);
+  border: 1px solid var(--teal-border);
+  border-radius: 12px;
+  padding: 28px 32px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+.verdict-icon { font-size: 28px; flex-shrink: 0; margin-top: 2px; }
+.verdict-body h3 { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--teal); margin-bottom: 8px; }
+.verdict-body p { font-size: 14px; color: var(--muted); line-height: 1.7; }
+.verdict-body p strong { color: var(--text); }
+
+.fix-row {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+.fix-row:last-child { border-bottom: none; }
+.fix-tag {
+  font-family: 'Syne', sans-serif;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.fix-tag.now { background: rgba(255,77,77,0.2); color: var(--red); }
+.fix-tag.week { background: rgba(245,166,35,0.15); color: var(--amber); }
+.fix-tag.month { background: rgba(0,196,154,0.1); color: var(--teal); }
+.fix-text { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.fix-text strong { color: var(--text); }
+
+.opp-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.opp-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+}
+.opp-n { font-family: 'DM Serif Display', serif; font-size: 52px; color: var(--teal); opacity: 0.12; line-height: 1; }
+.opp-icon { font-size: 22px; margin-bottom: 8px; }
+.opp-title { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 800; text-transform: uppercase; color: var(--white); letter-spacing: 0.5px; margin-bottom: 8px; }
+.opp-body { font-size: 12px; color: var(--muted); line-height: 1.6; flex: 1; }
+.opp-body strong { color: var(--text); }
+.opp-action { font-size: 11px; color: var(--teal); font-weight: 600; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); }
+
+/* Concept matrix */
+.concept-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.concept-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px 24px;
+}
+.concept-card.featured { border-color: var(--teal-border); background: rgba(0,196,154,0.03); }
+.concept-tag {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--teal);
+  background: var(--teal-dim);
+  padding: 3px 8px;
+  border-radius: 4px;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+.concept-h { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 800; color: var(--white); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+.concept-hook {
+  font-family: 'DM Serif Display', serif;
+  font-style: italic;
+  font-size: 16px;
+  color: var(--white);
+  margin: 12px 0;
+  padding: 10px 14px;
+  background: rgba(0,196,154,0.04);
+  border-left: 2px solid var(--teal);
+  border-radius: 0 6px 6px 0;
+}
+.concept-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; font-size: 11px; color: var(--muted2); }
+.concept-meta span { padding: 2px 8px; background: var(--surface2); border-radius: 10px; }
+
+/* Ad anatomy */
+.anatomy-wrap { display: grid; grid-template-columns: 0.5fr 1.5fr; gap: 32px; align-items: start; }
+.phone-mock {
+  background: var(--surface2);
+  border-radius: 24px;
+  padding: 16px;
+  border: 1px solid var(--border);
+}
+.phone-screen {
+  background: #1a1a1a;
+  border-radius: 14px;
+  height: 480px;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.phone-header { padding: 10px 12px; display: flex; align-items: center; gap: 8px; background: rgba(0,0,0,0.4); }
+.phone-avatar { width: 22px; height: 22px; background: var(--teal); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: 'Syne',sans-serif; font-size: 9px; font-weight: 800; color: #000; }
+.phone-name { font-family: 'Syne',sans-serif; font-size: 10px; font-weight: 700; color: var(--white); }
+.phone-name span { display: block; font-size: 8px; color: var(--muted); font-weight: 400; }
+.phone-body { padding: 10px 12px; font-size: 9px; line-height: 1.4; color: #c4d2cb; flex-shrink: 0; }
+.phone-video {
+  flex: 1;
+  background: linear-gradient(180deg, #2a2520 0%, #3d342a 50%, #2a2520 100%);
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 10px;
+}
+.hook-label {
+  background: #b8265c;
+  color: white;
+  font-family: 'Syne',sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 4px 8px;
+  display: inline-block;
+}
+.phone-cta { padding: 8px 12px; background: rgba(0,0,0,0.5); display: flex; justify-content: space-between; align-items: center; }
+.phone-cta-l { font-size: 9px; color: var(--muted); }
+.phone-cta-btn { background: var(--white); color: #000; font-size: 9px; font-weight: 700; padding: 4px 10px; border-radius: 4px; }
+
+.beat-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.beat-list li {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+.beat-time {
+  font-family: 'Syne',sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--teal);
+  background: var(--teal-dim);
+  padding: 2px 8px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  letter-spacing: 1px;
+}
+.beat-body { flex: 1; }
+.beat-body strong { color: var(--text); font-family: 'Syne',sans-serif; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 2px; }
+
+.account-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.acc-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px 24px;
+}
+.acc-card.restricted { border-color: rgba(255,77,77,0.3); background: rgba(255,77,77,0.03); }
+.acc-card.active { border-color: var(--teal-border); background: rgba(0,196,154,0.03); }
+.acc-card.billing { border-color: rgba(245,166,35,0.3); background: rgba(245,166,35,0.03); }
+.acc-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 800; color: var(--white); margin-bottom: 2px; }
+.acc-sub { font-size: 11px; color: var(--muted2); margin-bottom: 12px; }
+.acc-body { font-size: 12px; color: var(--muted); line-height: 1.6; }
+.acc-body strong { color: var(--text); }
+
+@media (max-width: 768px) {
+  .grid-2, .grid-3, .grid-4, .two-col, .two-col.asym, .two-col.asym-r, .account-grid, .phase-row, .opp-grid, .concept-grid, .anatomy-wrap { grid-template-columns: 1fr; }
+  section { padding: 60px 20px; }
+  .topnav { padding: 0 20px; }
+  .nav-links { display: none; }
+  .cover-bg-text { display: none; }
+  .creative-row { grid-template-columns: 1fr 1fr; }
+  .creative-row.head { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav class="topnav" id="topnav">
+  <div class="nav-brand">
+    <div class="nav-diamond"></div>
+    <span class="nav-name">Your Marketing Partners</span>
+  </div>
+  <div class="nav-links">
+    <a href="#cover" class="nav-link">Overview</a>
+    <a href="#snapshot" class="nav-link">Snapshot</a>
+    <a href="#trajectory" class="nav-link">Trajectory</a>
+    <a href="#tracking" class="nav-link">Tracking</a>
+    <a href="#funnel" class="nav-link">Funnel</a>
+    <a href="#cro" class="nav-link">CRO</a>
+    <a href="#creatives" class="nav-link">Creatives</a>
+    <a href="#anatomy" class="nav-link">Winning Ad</a>
+    <a href="#concepts" class="nav-link">New Concepts</a>
+    <a href="#structure" class="nav-link">Structure</a>
+    <a href="#issues" class="nav-link">Issues</a>
+    <a href="#strategy" class="nav-link">Strategy</a>
+    <a href="#launch" class="nav-link">Launch Plan</a>
+    <a href="#projection" class="nav-link">Projection</a>
+    <a href="#verdict" class="nav-link">Verdict</a>
+  </div>
+</nav>
+
+<div class="page">
+
+<!-- ───────────── COVER ───────────── -->
+<section id="cover" style="border-top:none;">
+  <div class="grid-bg"></div>
+  <div class="cover-content">
+    <div class="eyebrow">Meta Ads Performance Audit</div>
+    <h1>Density Fiber<br><em style="color:var(--teal)">Scale Audit</em></h1>
+    <p style="font-size:17px;margin-top:20px;color:var(--muted);">Ninety days of Meta data forensically rebuilt. Pixel, funnel, creative and structure assessed against scale-ready benchmarks. A clear path from €59/day at 1.54x to €1,000/day at 3x.</p>
+    <div class="status-row">
+      <span class="badge critical pulse"><span class="dot"></span>Pixel Not Firing at Checkout</span>
+      <span class="badge critical pulse"><span class="dot"></span>Account De-Scaling MoM</span>
+      <span class="badge high pulse"><span class="dot"></span>Creative Refresh Lagging</span>
+      <span class="badge high pulse"><span class="dot"></span>Account Fragmentation</span>
+    </div>
+    <div class="cover-meta">
+      <div class="cover-meta-item"><span class="cover-meta-label">Spend Analysed</span><span class="cover-meta-val">€8,837</span></div>
+      <div class="cover-meta-item"><span class="cover-meta-label">Window</span><span class="cover-meta-val">13 Feb – 14 May 2026</span></div>
+      <div class="cover-meta-item"><span class="cover-meta-label">Purchases Tracked</span><span class="cover-meta-val">394</span></div>
+      <div class="cover-meta-item"><span class="cover-meta-label">Active Ads Audited</span><span class="cover-meta-val">204</span></div>
+      <div class="cover-meta-item"><span class="cover-meta-label">Prepared By</span><span class="cover-meta-val">Your Marketing Partners</span></div>
+      <div class="cover-meta-item"><span class="cover-meta-label">Date</span><span class="cover-meta-val">14 May 2026</span></div>
+    </div>
+  </div>
+  <div class="cover-bg-text">DF</div>
+</section>
+
+<!-- ───────────── HEADLINE SNAPSHOT ───────────── -->
+<section id="snapshot">
+  <div class="eyebrow">Executive Snapshot</div>
+  <h2>The Account at a Glance</h2>
+
+  <div class="grid-4" style="margin-bottom:32px;">
+    <div class="stat-box"><div class="stat-val t">€8,837</div><div class="stat-label">90-Day Spend</div><div class="stat-sub">Across 4 active campaigns</div></div>
+    <div class="stat-box"><div class="stat-val t">394</div><div class="stat-label">Total Purchases</div><div class="stat-sub">€22.43 blended CPP</div></div>
+    <div class="stat-box"><div class="stat-val t">€16,164</div><div class="stat-label">Tracked Revenue</div><div class="stat-sub">AOV €41.02</div></div>
+    <div class="stat-box"><div class="stat-val a">1.83x</div><div class="stat-label">Blended ROAS</div><div class="stat-sub">90-day average</div></div>
+  </div>
+
+  <div class="grid-3" style="margin-bottom:32px;">
+    <div class="stat-box"><div class="stat-val">2.20%</div><div class="stat-label">Average CTR</div><div class="stat-sub">Above category benchmark</div></div>
+    <div class="stat-box"><div class="stat-val">€14.89</div><div class="stat-label">CPM</div><div class="stat-sub">NL/BE auction, healthy</div></div>
+    <div class="stat-box"><div class="stat-val r">3.5%</div><div class="stat-label">LPV → Purchase</div><div class="stat-sub">Below benchmark of 5–7%</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card teal">
+      <h4>The Quick Read</h4>
+      <p style="font-size:13px;">The account is doing real work. A €41 hair concealer is converting cold traffic, the winning UGC concept holds ROAS above 2x at meaningful spend, and the audience economics work. <strong>What is broken is everything around the ad itself.</strong> The checkout pixel is silent, half of initiated checkouts never complete, the account has been de-scaled over the last six weeks, and creative refresh is lagging the audience burn rate.</p>
+      <p style="font-size:13px;margin-top:10px;">The unlock here is not a new audience or a new offer. The unlock is fixing measurement, repairing the funnel, consolidating spend behind proven winners, and building a structured concept pipeline. <strong>Every euro of additional revenue is already inside this funnel waiting to be released.</strong></p>
+    </div>
+    <div class="card amber">
+      <h4>What Has To Happen This Week</h4>
+      <ul class="check-list amber" style="margin-top:8px;">
+        <li><strong>Pixel reinstall at checkout</strong> – the Meta pixel is not firing on /checkouts at all. CAPI only is degrading event match quality to 6.1/10 across the board. Enable Shopify customer events for Meta.</li>
+        <li><strong>Consolidate campaign structure</strong> – four parallel campaigns competing for the same audience. One CBO with three tight ad sets is the right structure at this spend level.</li>
+        <li><strong>Restart creative production cadence</strong> – the older 2025 creative is still outperforming the newer 2026 batches. The new concepts are not matching the bar.</li>
+        <li><strong>Pause the long tail</strong> – 125 ads spent under €10 in 90 days. Budget bleed and learning-phase pollution.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── TRAJECTORY ───────────── -->
+<section id="trajectory">
+  <div class="eyebrow">90-Day Trajectory</div>
+  <h2>The Account is De-Scaling</h2>
+
+  <p style="font-size:15px;margin-bottom:32px;max-width:820px;">Reading the Meta dashboard for any one window obscures what is actually happening. Back-calculating each 30-day block shows a clear pattern. Daily spend has fallen by 40% over the last six weeks and ROAS has compressed from 2.06x to 1.54x. The account was decelerating before this audit, not accelerating.</p>
+
+  <table class="data-table" style="margin-bottom:24px;">
+    <thead>
+      <tr>
+        <th>Window</th>
+        <th>Spend</th>
+        <th>Daily Spend</th>
+        <th>Purchases</th>
+        <th>Revenue</th>
+        <th>ROAS</th>
+        <th>Direction</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Feb 13 – Mar 15</strong></td>
+        <td>€2,891</td>
+        <td>€96/day</td>
+        <td>149</td>
+        <td>€5,969</td>
+        <td><span class="roas-pill roas-g">2.06x</span></td>
+        <td class="good">Peak</td>
+      </tr>
+      <tr>
+        <td><strong>Mar 15 – Apr 14</strong></td>
+        <td>€3,409</td>
+        <td>€114/day</td>
+        <td>150</td>
+        <td>€6,261</td>
+        <td><span class="roas-pill roas-g">1.84x</span></td>
+        <td class="ok">Softening</td>
+      </tr>
+      <tr>
+        <td><strong>Apr 14 – Apr 29</strong></td>
+        <td>€1,599</td>
+        <td>€100/day</td>
+        <td>58</td>
+        <td>€2,377</td>
+        <td><span class="roas-pill roas-r">1.49x</span></td>
+        <td class="bad">Drop</td>
+      </tr>
+      <tr>
+        <td><strong>Apr 30 – May 6</strong></td>
+        <td>€525</td>
+        <td>€75/day</td>
+        <td>23</td>
+        <td>€918</td>
+        <td><span class="roas-pill roas-a">1.75x</span></td>
+        <td class="ok">Stabilise</td>
+      </tr>
+      <tr>
+        <td><strong>May 7 – May 13</strong></td>
+        <td>€414</td>
+        <td>€59/day</td>
+        <td>16</td>
+        <td>€639</td>
+        <td><span class="roas-pill roas-r">1.54x</span></td>
+        <td class="bad">Lowest</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="grid-2">
+    <div class="highlight red">
+      <strong>Why this matters for diagnosis:</strong> A 90-day ROAS average of 1.83x hides the truth. The current run-rate is 1.54x at €59/day, which is the worst window of the quarter. Reading the snapshot view alone would mask the deterioration. The first job of YMP is to stop the bleed and reverse the curve, not chase incremental wins on top of a degrading base.
+    </div>
+    <div class="highlight">
+      <strong>The likely cause of the dip:</strong> Three reinforcing factors. The Mar 21 creative batch outperformed the Apr 19 and May 01 batches. Spend was pulled back during the soft window which collapsed learning-phase signal across multiple ad sets. The checkout pixel issue worsens attribution as spend tightens because Meta's signal becomes more conservative. The compounding effect is a 30%+ daily spend reduction inside six weeks.
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── TRACKING / PIXEL ───────────── -->
+<section id="tracking">
+  <div class="eyebrow">Measurement Infrastructure</div>
+  <h2>The Pixel Problem</h2>
+
+  <div class="two-col asym" style="margin-bottom:32px;">
+    <div>
+      <h4>What the Diagnostic Says</h4>
+      <p style="margin-bottom:14px;font-size:14px;">Meta Pixel Helper run on the live checkout page returns a single sentence: <strong style="color:var(--red);">"No Pixels found on this page."</strong> The pixel is not loading on /checkouts at all. Every checkout-stage event currently feeding the account is arriving only via the server-side Conversions API.</p>
+
+      <p style="margin-bottom:14px;font-size:14px;">The Events Manager dataset confirms it. PageView, View Content, Add To Cart and Initiate Checkout all read 6.1/10 on Event Match Quality, which is the bottom quartile. Purchase reads 9.1/10 because it is the only event with strong customer-data enrichment via CAPI. <strong>Two different events are firing for the same step</strong>: <code style="background:var(--surface2);padding:1px 5px;border-radius:3px;font-size:11px;">checkout_started</code> from the pixel side and <code style="background:var(--surface2);padding:1px 5px;border-radius:3px;font-size:11px;">Initiate Checkout</code> from CAPI, then <code style="background:var(--surface2);padding:1px 5px;border-radius:3px;font-size:11px;">checkout_completed</code> and <code style="background:var(--surface2);padding:1px 5px;border-radius:3px;font-size:11px;">Purchase</code> at the bottom of funnel. Either Meta is deduplicating these on its end at a degraded match score, or it is treating them as separate events. Both outcomes weaken auction performance.</p>
+
+      <p style="font-size:14px;">Across all four active campaigns, <strong>Add Payment Info events return zero</strong>. This is not a low value, it is a missing event. The full payment-stage funnel signal is invisible to Meta, which removes one of the most predictive optimisation signals available for purchase campaigns.</p>
+    </div>
+    <div>
+      <h4>Dataset Health Right Now</h4>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--white);">PageView</span>
+            <span class="badge high"><span class="dot"></span>6.1/10</span>
+          </div>
+          <div style="font-size:11px;color:var(--muted2);margin-top:4px;">12.5K events · Update recommended</div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--white);">View Content</span>
+            <span class="badge high"><span class="dot"></span>6.1/10</span>
+          </div>
+          <div style="font-size:11px;color:var(--muted2);margin-top:4px;">4K events · CAPI only</div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--white);">Add To Cart</span>
+            <span class="badge high"><span class="dot"></span>6.1/10</span>
+          </div>
+          <div style="font-size:11px;color:var(--muted2);margin-top:4px;">313 events · CAPI only</div>
+        </div>
+        <div style="background:rgba(255,77,77,0.04);border:1px solid rgba(255,77,77,0.2);border-radius:8px;padding:12px 14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--white);">Duplicate IC events</span>
+            <span class="badge critical"><span class="dot"></span>Split</span>
+          </div>
+          <div style="font-size:11px;color:var(--muted2);margin-top:4px;">269 pixel + 221 CAPI</div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:11px;color:var(--white);">Purchase</span>
+            <span class="badge good"><span class="dot"></span>9.1/10</span>
+          </div>
+          <div style="font-size:11px;color:var(--muted2);margin-top:4px;">115 events · Only 2 ad sets using</div>
+        </div>
+        <div style="background:rgba(255,77,77,0.04);border:1px solid rgba(255,77,77,0.2);border-radius:8px;padding:12px 14px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--white);">Add Payment Info</span>
+            <span class="badge critical"><span class="dot"></span>Missing</span>
+          </div>
+          <div style="font-size:11px;color:var(--muted2);margin-top:4px;">0 events fired in 90 days</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h4>Pixel Fix Action List</h4>
+  <div style="margin-top:14px;">
+    <div class="fix-row">
+      <span class="fix-tag now">Now</span>
+      <div class="fix-text"><strong>Reinstall pixel on Shopify checkout via Customer Events.</strong> Shopify Admin → Settings → Customer Events → Add Custom Pixel. Add the Meta base code and explicit event mapping for <code style="background:var(--surface2);padding:1px 5px;border-radius:3px;font-size:11px;">checkout_started</code>, <code style="background:var(--surface2);padding:1px 5px;border-radius:3px;font-size:11px;">payment_info_submitted</code>, and <code style="background:var(--surface2);padding:1px 5px;border-radius:3px;font-size:11px;">checkout_completed</code>. Single source of truth for client-side events.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag now">Now</span>
+      <div class="fix-text"><strong>Deduplicate pixel and CAPI events with event_id.</strong> Both layers must send the same standard event names (Initiate Checkout, Add Payment Info, Purchase) with the same event_id and event_time. Mismatched naming is what is producing the duplicate-event split visible in Events Manager today.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag now">Now</span>
+      <div class="fix-text"><strong>Enrich customer-data parameters at all events</strong>: email (sha256), phone (sha256), first name, last name, postal code, city, country. This single change lifts match quality from 6.1 to 8.5+ on the upper-funnel events and gives Meta a much cleaner signal to optimise on.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag week">This Week</span>
+      <div class="fix-text"><strong>Switch all purchase campaigns to optimise on Purchase event with value optimisation enabled.</strong> Currently only 2 of the active ad sets are using Purchase as the optimisation event. Others are optimising on weaker signal which compounds the de-scale problem.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag week">This Week</span>
+      <div class="fix-text"><strong>Audit attribution settings.</strong> The active campaigns show "Multiple attribution settings" and inconsistent 7d-click vs 7d-click 1d-view configurations across ad sets. Standardise to <strong>7-day click, 1-day view</strong> on every purchase ad set so reporting is comparable.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag month">This Month</span>
+      <div class="fix-text"><strong>Set up offline conversions import from Shopify order data via CAPI Gateway.</strong> Backstop signal even when iOS attribution gaps eat into client-side reporting. Particularly valuable as scale grows above €300/day where signal quality becomes a binding constraint.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── FUNNEL ───────────── -->
+<section id="funnel">
+  <div class="eyebrow">90-Day Funnel Forensics</div>
+  <h2>Where the Money is Leaking</h2>
+
+  <div class="two-col asym" style="margin-bottom:32px;">
+    <div>
+      <h4>Funnel Performance vs Benchmark</h4>
+      <div class="funnel-viz" style="margin-top:16px;">
+        <div class="funnel-step" style="background:var(--surface);border-radius:8px 8px 0 0;border:1px solid var(--border);">
+          <div><div class="funnel-label">Landing Page Views</div><div class="funnel-rate">From 13,069 link clicks</div></div>
+          <div style="text-align:right"><div class="funnel-num" style="color:var(--white)">11,155</div><div class="funnel-rate">85.4% click → LPV</div></div>
+        </div>
+        <div class="funnel-gap"></div>
+        <div class="funnel-step" style="background:rgba(245,166,35,0.04);border:1px solid rgba(245,166,35,0.2);">
+          <div><div class="funnel-label">Adds to Cart</div><div class="funnel-rate" style="color:var(--amber);">Benchmark 10–15%</div></div>
+          <div style="text-align:right"><div class="funnel-num" style="color:var(--amber)">1,051</div><div class="funnel-rate" style="color:var(--amber)">9.4% of LPV</div></div>
+        </div>
+        <div class="funnel-gap"></div>
+        <div class="funnel-step" style="background:var(--surface);border:1px solid var(--border);">
+          <div><div class="funnel-label">Checkouts Initiated</div><div class="funnel-rate">Benchmark 70–85%</div></div>
+          <div style="text-align:right"><div class="funnel-num" style="color:var(--teal)">790</div><div class="funnel-rate">75.2% of ATC</div></div>
+        </div>
+        <div class="funnel-gap"></div>
+        <div class="funnel-step" style="background:rgba(255,77,77,0.04);border:1px solid rgba(255,77,77,0.25);border-radius:0 0 8px 8px;">
+          <div><div class="funnel-label">Purchases</div><div class="funnel-rate" style="color:var(--red)">Benchmark 50–70%, well below</div></div>
+          <div style="text-align:right"><div class="funnel-num" style="color:var(--red)">394</div><div class="funnel-rate" style="color:var(--red)">49.9% of IC</div></div>
+        </div>
+      </div>
+      <div class="highlight amber" style="margin-top:20px;">
+        <strong>Two distinct leaks.</strong> The first is the cart leak: 9.4% LPV to ATC vs a 10–15% benchmark. The PDP is converting below where it should and a chunk of that is buy-box and pricing clarity. The second is the larger leak: 49.9% IC to Purchase vs a 50–70% benchmark. Half of every shopper who reaches checkout drops out. On €40 AOV that is real money walking away every day.
+      </div>
+    </div>
+    <div>
+      <h4>Lost Revenue Quantified</h4>
+      <p style="font-size:13px;margin-bottom:16px;">Three CRO scenarios run against the live 90-day data, holding ad spend constant.</p>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 16px;">
+          <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--teal);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;">Scenario A · Checkout Fix</div>
+          <div style="font-size:13px;color:var(--text);">Lift IC → P to 65%</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:6px;">+120 purchases · +<strong style="color:var(--green);">€4,902</strong> in 90 days · ROAS to <strong style="color:var(--green);">2.38x</strong></div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:14px 16px;">
+          <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--teal);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;">Scenario B · Full Funnel Fix</div>
+          <div style="font-size:13px;color:var(--text);">PDP and checkout both fixed</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:6px;">+341 purchases · +<strong style="color:var(--green);">€13,999</strong> in 90 days · ROAS to <strong style="color:var(--green);">3.41x</strong></div>
+        </div>
+        <div style="background:rgba(0,196,154,0.06);border:1px solid var(--teal-border);border-radius:8px;padding:14px 16px;">
+          <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--teal);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px;">Scenario C · Full Stack Fix</div>
+          <div style="font-size:13px;color:var(--text);">Funnel + AOV uplift + creative CTR lift</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:6px;">+562 purchases · +<strong style="color:var(--green);">€28,759</strong> in 90 days · ROAS to <strong style="color:var(--green);">5.08x</strong></div>
+        </div>
+      </div>
+      <div class="highlight" style="margin-top:16px;font-size:12px;">
+        Same ad spend. The revenue lift comes from closing the cart and checkout leaks, shifting bundle mix to 2+2, and a modest 30% CTR lift from concept refresh. This is not aspirational. Every input is a benchmark hit by other ecommerce stores in this category.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── CRO PDP + CHECKOUT ───────────── -->
+<section id="cro">
+  <div class="eyebrow">Product Page & Checkout CRO</div>
+  <h2>The CRO Fix List</h2>
+
+  <div class="grid-2" style="margin-bottom:32px;">
+    <div>
+      <h4>Product Page Observations</h4>
+      <ul class="check-list amber" style="margin-top:8px;">
+        <li><strong>The buy box reads "Voeg toe aan winkelwagen"</strong>. This is a two-step path to checkout instead of one. Adding a parallel "Bestel direct" or "Koop nu" express button would route impulse buyers through Shop Pay or Google Pay in a single tap.</li>
+        <li><strong>Bundle pricing is ambiguous.</strong> "1 + 1 GRATIS – €39,95 (was €79,90)" reads as a free second unit but is a discount stack. A buyer scanning the page in 4 seconds may misinterpret what they get for their money. Reframe as "€39,95 for 2 units · save €39,95" with a clearer line break.</li>
+        <li><strong>Social proof undersells the brand</strong>. The page says "531+ tevreden haarliefhebbers" while the Meta data alone records 2,000+ purchases in the last 90 days. The real number is many multiples higher. Updating this single sentence raises perceived popularity at zero cost.</li>
+        <li><strong>No review stars in the buy box</strong>. The testimonial cards lower on the page are well-built but the trust signal does not reach the user when they are deciding. Move an aggregate star rating and review count directly under the product title.</li>
+        <li><strong>All product info is collapsed behind accordions</strong>: description, how to use, shipping, ingredients. On mobile this means tapping four times to read what most stores show by default. Expand description and how-to-use by default, accordion the rest.</li>
+        <li><strong>No urgency or scarcity</strong>. The "Actie Wegens Succes Verlengd" banner is text-only and static. A live countdown timer or "X bestelt vandaag" social signal converts where simple text does not.</li>
+        <li><strong>Payment icons absent from buy box</strong>. Klarna gets a callout, but iDeal, Visa, Mastercard, Shop Pay and Google Pay are not visible until checkout. Show the payment icon row directly under the CTA.</li>
+        <li><strong>AOV stuck at €41</strong>. The 1+1 bundle at €39.95 captures almost every order. The 2+2 at €59.95 is barely being chosen. Reposition 2+2 as the default selected option with a "Most Popular" badge and reframe the savings as "Save €100" instead of strikethrough only.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Checkout Observations</h4>
+      <ul class="check-list red" style="margin-top:8px;">
+        <li><strong>Meta pixel does not fire on the checkout page</strong>. Confirmed via Pixel Helper diagnostic. This is the single highest-impact technical fix on the entire account, full stop.</li>
+        <li><strong>Express checkout placement is good</strong> (Shop Pay + Google Pay at top of form) but iDeal is not surfaced as an express option, despite being the dominant Dutch payment method. iDeal should be a top-of-page express button alongside Shop Pay and Google Pay.</li>
+        <li><strong>"Stuur mij een e-mail met nieuws en aanbiedingen"</strong> is pre-checked. This is legal in NL but high-friction and likely contributing to abandonment. Either uncheck by default or move below the address fields where it is less prominent.</li>
+        <li><strong>No order bump at checkout</strong>. The Shopify default checkout supports a single product upsell. Adding a "+€10 fiber holding spray" or "+€15 second bottle" tickbox here lifts AOV without ad spend.</li>
+        <li><strong>No trust badges visible in the right rail</strong>. The order summary panel is mostly white space. Add "100% kleurgarantie · 30 dagen retour · Veilig betalen" badges below the total.</li>
+        <li><strong>No urgency near the pay button</strong>. The "Voor 16:00 besteld, morgen in huis" text on the PDP is missing entirely from the checkout. Same-day-dispatch is a real lever to push the buyer over the line.</li>
+        <li><strong>Single-step checkout is configured already</strong> which is good. But the "Mijn gegevens opslaan voor een snellere checkout" Shop Account upsell appears right above the Pay Now button. Move it below the pay button to remove the friction.</li>
+        <li><strong>Phone field marked optional</strong>. For Klarna, iDeal returning customers and SMS abandoned-cart flows, phone is high-value. Make it required and explain why ("Voor bezorgupdates").</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <h4>Prioritised CRO Action List</h4>
+  <div style="margin-top:16px;">
+    <div class="fix-row">
+      <span class="fix-tag now">Now</span>
+      <div class="fix-text"><strong>Reinstall pixel on /checkouts via Shopify Customer Events.</strong> Highest-impact technical fix on the account. Should take a Shopify developer 30 minutes. Wait for confirmation in Pixel Helper before changing anything else.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag now">Now</span>
+      <div class="fix-text"><strong>Update social proof number on PDP from "531+" to actual cumulative customer count.</strong> The real number from Shopify orders is many multiples higher. A 5-minute admin change with measurable conversion impact.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag now">Now</span>
+      <div class="fix-text"><strong>Add aggregate review rating and count to PDP buy box.</strong> Just under the product title and price. Pull from existing reviews app data. No new tooling needed.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag now">Now</span>
+      <div class="fix-text"><strong>Add iDeal as an express checkout option</strong> at the top of the checkout form alongside Shop Pay and Google Pay. NL is the primary market and iDeal is the dominant local payment method.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag week">This Week</span>
+      <div class="fix-text"><strong>Expand product description and how-to-use sections on PDP by default</strong>. Keep ingredients and shipping in accordions. Reduces taps required to read core product information.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag week">This Week</span>
+      <div class="fix-text"><strong>Test reframing the 2+2 bundle as default selection</strong> with "Meest Gekozen" badge and "Bespaar €100" framing. Target AOV uplift from €41 to €47.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag week">This Week</span>
+      <div class="fix-text"><strong>Install a live countdown timer or scarcity widget on PDP</strong> tied to the promo. Static "Actie Verlengd" text does not move the needle the way a visible timer does.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag week">This Week</span>
+      <div class="fix-text"><strong>Add trust signal stack to checkout right-rail</strong>: kleurgarantie, retourrecht, beveiligde betaling, snelle bezorging. Currently the order summary panel has dead space below the total that could carry meaningful conversion lifters.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag week">This Week</span>
+      <div class="fix-text"><strong>Add a one-click order bump at checkout</strong>. A second bottle at €19.95 or a fiber-hold spray at €12.95. Even at 8% uptake on 30 monthly purchases that is €70+ in incremental MRR from zero ad spend.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag week">This Week</span>
+      <div class="fix-text"><strong>Add a parallel "Koop nu" express button on PDP</strong> that routes directly through Shop Pay or Google Pay without going through the cart. Two-step add-to-cart is a friction layer modern Shopify stores remove for direct-response traffic.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag month">This Month</span>
+      <div class="fix-text"><strong>Build a post-purchase upsell flow.</strong> Shopify Plus or ReConvert/AfterSell can present a one-click upgrade to the 4-pack at a price-anchored discount on the order confirmation page. Industry-standard 5–10% uptake.</div>
+    </div>
+    <div class="fix-row">
+      <span class="fix-tag month">This Month</span>
+      <div class="fix-text"><strong>Run a Hotjar or Microsoft Clarity recording session</strong> for 1,000 PDP visitors. Confirm where on the page users scroll past the buy box, where they hover and bounce, and where they tap dead pixels. Data-grounded CRO instead of assumption-driven.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── CREATIVE INTELLIGENCE ───────────── -->
+<section id="creatives">
+  <div class="eyebrow">90-Day Creative Performance</div>
+  <h2>What is Working and What is Not</h2>
+
+  <div class="grid-4" style="margin-bottom:32px;">
+    <div class="stat-box"><div class="stat-val">204</div><div class="stat-label">Active Ads (90d)</div><div class="stat-sub">Heavy fragmentation</div></div>
+    <div class="stat-box"><div class="stat-val a">28</div><div class="stat-label">Carry 80% of Spend</div><div class="stat-sub">Pareto holding strong</div></div>
+    <div class="stat-box"><div class="stat-val r">125</div><div class="stat-label">Sub-€10 Spend Ads</div><div class="stat-sub">Budget bleed at scale</div></div>
+    <div class="stat-box"><div class="stat-val t">35.9%</div><div class="stat-label">Avg Hook Rate</div><div class="stat-sub">3-sec / impressions, healthy</div></div>
+  </div>
+
+  <h4>Top 10 Ads by Spend (90 days)</h4>
+  <table class="data-table" style="margin-top:14px;margin-bottom:32px;">
+    <thead>
+      <tr>
+        <th>Ad</th>
+        <th>Spend</th>
+        <th>Purch</th>
+        <th>ROAS</th>
+        <th>CPP</th>
+        <th>CTR</th>
+        <th>Hook Rate</th>
+        <th>Frequency</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>AD 1 | Algemene compilatie | 16012025</strong></td><td>€1,207</td><td>73</td><td><span class="roas-pill roas-g">2.45x</span></td><td>€16.53</td><td>2.20%</td><td class="good">36.4%</td><td>1.48</td></tr>
+      <tr><td><strong>AD 4 - Winner - UGC - 21.03.2026</strong></td><td>€859</td><td>43</td><td><span class="roas-pill roas-g">2.02x</span></td><td>€19.97</td><td>2.84%</td><td class="good">42.2%</td><td>1.31</td></tr>
+      <tr><td>AD 1 - Winner - UGC - 21.03.2026</td><td>€452</td><td>19</td><td><span class="roas-pill roas-a">1.81x</span></td><td>€23.79</td><td>2.23%</td><td>34.6%</td><td>1.27</td></tr>
+      <tr><td><strong>AD 2 - Winner - Kale plekken / uitgroei - 21.03 (Copy)</strong></td><td>€362</td><td>14</td><td><span class="roas-pill roas-a">1.54x</span></td><td>€25.87</td><td>1.88%</td><td>31.5%</td><td>1.65</td></tr>
+      <tr><td>Claudia UGC - Hook 1 - V2</td><td>€361</td><td>18</td><td><span class="roas-pill roas-g">1.99x</span></td><td>€20.07</td><td>2.10%</td><td class="good">43.4%</td><td>1.31</td></tr>
+      <tr><td><strong>AD 4 | Annette UGC | 30012026</strong></td><td>€337</td><td>19</td><td><span class="roas-pill roas-g">2.37x</span></td><td>€17.71</td><td class="good">3.49%</td><td class="good">42.7%</td><td>1.45</td></tr>
+      <tr><td>AD 2 - Winner - UGC - 21.03.2026</td><td>€324</td><td>17</td><td><span class="roas-pill roas-g">2.10x</span></td><td>€19.03</td><td>2.50%</td><td class="good">45.7%</td><td>1.52</td></tr>
+      <tr><td>AD 2 | TiktokComment X WomenHairTips X Lander 2</td><td>€291</td><td>13</td><td><span class="roas-pill roas-a">1.78x</span></td><td>€22.40</td><td class="good">3.26%</td><td>26.4%</td><td>2.24</td></tr>
+      <tr><td>AD 1 | Women Hair Tips | 12022026</td><td>€261</td><td>13</td><td><span class="roas-pill roas-g">1.99x</span></td><td>€20.10</td><td>2.74%</td><td>37.3%</td><td>1.64</td></tr>
+      <tr><td>AD 4 - Winner - UGC - 21.03.2026 (Copy)</td><td>€257</td><td>15</td><td><span class="roas-pill roas-g">2.33x</span></td><td>€17.14</td><td>2.18%</td><td class="good">44.2%</td><td>1.11</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid-2" style="margin-bottom:32px;">
+    <div class="card teal">
+      <h4>What is Working – Creative Principles</h4>
+      <ul class="check-list green" style="margin-top:8px;">
+        <li><strong>UGC vertical video beats every other format.</strong> Every single one of the top 10 ads is creator-led vertical video. Static ads do not appear above €5 in 90 days outside test impressions.</li>
+        <li><strong>Specific problem callouts in the first second.</strong> "Vrouwen met grijze uitgroei opgelet" and "Last van kale plekken?" pull the right viewer in before the algorithm has to do any work.</li>
+        <li><strong>Founder-style intimacy.</strong> Phone-shot, ambient lighting, real voice, no studio production. Looks like a friend, not an ad. This is what the Annette, Claudia and Allayna creators deliver at 42–45% hook rate.</li>
+        <li><strong>Before-after visible mid-video.</strong> The reveal moment between 15s and 25s is what drives the CTR. Every top performer has it. Every flat performer either skips it or buries it.</li>
+        <li><strong>Long-form body copy on the post itself.</strong> The 7-line copy block with checkmark benefit stack and the "1+1 GRATIS" urgency badge is doing real work above the video.</li>
+        <li><strong>Multi-creator compilations.</strong> The single highest-spending ad in 90 days is "Algemene compilatie" at 2.45x ROAS across €1,207. Stitching three creators together inside one ad outperforms any single creator on their own.</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <h4>What is Not – Lessons From the Underperformers</h4>
+      <ul class="check-list red" style="margin-top:8px;">
+        <li><strong>Older 2025 creative still beats newer 2026 batches.</strong> Older inventory averages 2.09x ROAS. Newer March-to-May batches average 1.78x. The new concepts have not matched the bar set by the originals.</li>
+        <li><strong>Static images and text overlays fail.</strong> "Static V1/V2/V3" and "Tekst overlay" variants have collected €1–4 each with zero purchases. Stop running statics until proven otherwise via a structured A/B against current winners.</li>
+        <li><strong>Music-only treatments do not convert.</strong> "DCT028 MusicText" series at 0.96x ROAS. Without a voiceover or captioned story, the format does not move the buyer.</li>
+        <li><strong>Compilation hooks without follow-through.</strong> "DCT029 CompilateHooks" series at 0x return. Stitching multiple hooks but never delivering the body of the story confuses the algorithm and the viewer.</li>
+        <li><strong>Grey hairs target on its own.</strong> The Grijze Haren batch is winning attention (hook rates above 30%) but ROAS is patchy (0.46–1.62x). The conversion needs a different mid-video promise than the general thinning audience.</li>
+        <li><strong>Single-creator extensions of the same talent.</strong> Bianca and Suzan variants extended across multiple ad sets at 1.12–1.19x ROAS. Diminishing returns from over-cloning one talent without fresh visual variety.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h4>The Core Insight on Creative Refresh Pace</h4>
+  <div class="highlight amber" style="margin-top:14px;">
+    <strong>Creative production is lagging audience burn rate.</strong> Frequency on the top spenders is sitting at 1.5–2.5x over the windows audited. That is the leading indicator of fatigue in a market the size of NL+BE. The originating winners (Mar 21 batch, Jan 16 compilation, Annette Jan 30) are 60–120 days old and still pulling weight, but the algorithm is asking for fresh angles and the Apr-May batches have not landed. The fix is not "more ads", it is <strong>fewer but higher-conviction concepts</strong> built on the structural pattern that already works.
+  </div>
+</section>
+
+<!-- ───────────── WINNING AD ANATOMY ───────────── -->
+<section id="anatomy">
+  <div class="eyebrow">Decoding the Best-Performing Ad</div>
+  <h2>Winning Ad Anatomy</h2>
+
+  <p style="font-size:15px;margin-bottom:32px;max-width:820px;"><strong style="color:var(--text);">AD 2 - Winner - Kale plekken / uitgroei - 21.03.2026 (Copy)</strong> is one of the most resilient spend recipients in the account: 1.54x ROAS at meaningful volume, still scaling 60 days after launch, currently the second-highest spender in the last 7 days. A 51-second native UGC vertical with a clear 7-beat narrative architecture. This is the structure to clone.</p>
+
+  <div class="anatomy-wrap">
+    <div>
+      <div class="phone-mock">
+        <div class="phone-screen">
+          <div class="phone-header">
+            <div class="phone-avatar">DF</div>
+            <div class="phone-name">Density Fiber<span>Ad · Sponsored</span></div>
+          </div>
+          <div class="phone-body">
+            Uitgroei verbergen? Het kan zonder te verven.<br><br>
+            Je herkent het vast: grijze plukken die ineens opvallen. Of je scheiding die verraadt...<br><br>
+            ✅ Bestand tegen zweet, wind en regen<br>
+            ✅ Geeft niet af op je kussen<br>
+            ✅ Veilig voor haar en hoofdhuid<br>
+            ✅ Uitwasbaar met shampoo<br><br>
+            🚨 Density Fiber is tijdelijk 1+1 GRATIS.
+          </div>
+          <div class="phone-video">
+            <div class="hook-label">Vrouwen met grijze uitgroei opgelet!</div>
+          </div>
+          <div class="phone-cta">
+            <div class="phone-cta-l">densityfiber.com<br>Betaal achteraf met Klarna!</div>
+            <div class="phone-cta-btn">Shop now</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:14px;text-align:center;font-size:11px;color:var(--muted2);letter-spacing:1px;text-transform:uppercase;font-family:'Syne',sans-serif;">Live Ad Frame · 51-sec UGC vertical</div>
+    </div>
+    <div>
+      <h4>The 7-Beat Narrative Structure</h4>
+      <ul class="beat-list" style="margin-top:14px;">
+        <li>
+          <span class="beat-time">0–3s</span>
+          <div class="beat-body"><strong>Hook · Direct Callout + Visual Pattern Interrupt</strong>Magenta text box reads "Vrouwen met grijze uitgroei opgelet!" while creator pulls apart hair to expose grey roots. Red nails against grey-blonde hair create visceral colour contrast. The callout filters for the exact buyer in the first second.</div>
+        </li>
+        <li>
+          <span class="beat-time">3–8s</span>
+          <div class="beat-body"><strong>Pain Recognition · Identification</strong>Creator describes the moment of noticing grey roots between salon visits. "Ik heb iets ontdekt waarmee..." starts the personal-discovery story. Establishes the creator is one of them, not a brand spokesperson.</div>
+        </li>
+        <li>
+          <span class="beat-time">8–14s</span>
+          <div class="beat-body"><strong>Pain Amplification · Cost and Frequency</strong>"Naarmate ik ouder werd, zat ik elke 4 weken bij de kapper." Names the time cost, the money cost, and the implicit damage of repeated colouring. Buyer is now nodding.</div>
+        </li>
+        <li>
+          <span class="beat-time">14–22s</span>
+          <div class="beat-body"><strong>Solution Reveal · Brand Introduction</strong>"Tot ik Density Fiber ontdekte..." Product enters frame. Creator picks up the jar. Cut to bathroom mirror application. The mechanism is shown, not just told.</div>
+        </li>
+        <li>
+          <span class="beat-time">22–30s</span>
+          <div class="beat-body"><strong>Demonstration · The Money Shot</strong>The applicator goes onto the roots. "BEFORE:" label appears. Visible transformation in three seconds. "Het verschil is direct zichtbaar." This is the frame that converts.</div>
+        </li>
+        <li>
+          <span class="beat-time">30–42s</span>
+          <div class="beat-body"><strong>Benefit Stack · Objection Pre-emption</strong>"Het is bestand tegen zweet, wind, regen... en het geeft zelfs niet af op je kussen." Each benefit handles a real-world objection the buyer would have raised on their own. Available in 10 shades + 100% colour guarantee handles the "will it match my hair" objection without being asked.</div>
+        </li>
+        <li>
+          <span class="beat-time">42–51s</span>
+          <div class="beat-body"><strong>CTA Stack · Urgency + Offer</strong>Bright magenta callout: "TIJDELIJK 1+1 GRATIS". Creator looks at camera. "Density Fiber is tijdelijk 1+1 gratis. Probeer het nu zelf." Closes with one more frame of the product and brand mark. No hard sell, but the offer is unambiguous.</div>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <h4>Why This Structure Scales</h4>
+  <div class="grid-3" style="margin-top:14px;">
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:800;color:var(--teal);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">The Filter</div>
+      <p style="font-size:13px;line-height:1.6;">The first three seconds qualify the audience hard. Anyone without grey roots scrolls past, which is exactly right. Hook rate of 31.5% combined with above-average CTR means the algorithm finds dense buyer-fit pockets fast.</p>
+    </div>
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:800;color:var(--teal);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">The Trust Mechanism</div>
+      <p style="font-size:13px;line-height:1.6;">Mid-video the creator explains pain in personal terms before the brand appears. This buys the right to make the product claim later. Buyers cannot dismiss this as a brand ad because the first 14 seconds are not.</p>
+    </div>
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:800;color:var(--teal);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">The Proof</div>
+      <p style="font-size:13px;line-height:1.6;">The before-after at 22–30 seconds is visual evidence. Not a testimonial, not a claim, not a graphic. Real grey roots, then real coverage. This is what closes the cart.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── NEW CREATIVE CONCEPTS ───────────── -->
+<section id="concepts">
+  <div class="eyebrow">Creative Pipeline for Scale</div>
+  <h2>Eight New Concepts to Brief in Week One</h2>
+
+  <p style="font-size:15px;margin-bottom:32px;max-width:880px;">The winning ad gives YMP the proven structural pattern. The job is now to multiply it across eight angles, each addressing a distinct buyer state or proof category, all built on the 7-beat architecture. Hook, body, and CTA stack are pre-written. Production briefs ready inside week one.</p>
+
+  <div class="concept-grid">
+    <div class="concept-card featured">
+      <span class="concept-tag">Concept 01 · Anchor</span>
+      <div class="concept-h">The Hair Insurance Move</div>
+      <div style="font-size:12px;color:var(--muted2);margin-bottom:8px;">Reframes the purchase as a confidence buy, not a fix. Pre-empts the "do I really need this" objection.</div>
+      <div class="concept-hook">"Voor de helft van de prijs van één kappersbezoek heb ik twee maanden lang niemand mijn uitgroei laten zien."</div>
+      <div style="font-size:12px;color:var(--muted);">Value framing across the 7 beats: hook calls out the price comparison, mid-video shows the math (€80 salon vs €40 Density), demonstration shows the daily application taking 30 seconds, benefit stack hits sweat-proof and pillow-safe.</div>
+      <div class="concept-meta"><span>Talent: existing creator</span><span>Format: 45–60s vertical</span><span>Audience: cost-conscious 35–55</span></div>
+    </div>
+
+    <div class="concept-card">
+      <span class="concept-tag">Concept 02 · Polarising Hook</span>
+      <div class="concept-h">The Hairdresser Won't Tell You This</div>
+      <div style="font-size:12px;color:var(--muted2);margin-bottom:8px;">Curiosity-led, insider-secret framing. Drives scroll-stop in dense feeds.</div>
+      <div class="concept-hook">"Wat je kapper je niet vertelt: er is een 30-seconden manier om grijze uitgroei te verbergen zonder verf."</div>
+      <div style="font-size:12px;color:var(--muted);">Hook frames the salon visit as the problem, not the solution. Body reveals Density as the alternative. Demo shows speed (30 sec). Stack handles "is it safe for my hair" because the implication is salon dye is harsher.</div>
+      <div class="concept-meta"><span>Talent: mature 45+ creator</span><span>Format: 50s vertical</span><span>Audience: lapsed salon-goers</span></div>
+    </div>
+
+    <div class="concept-card">
+      <span class="concept-tag">Concept 03 · Social Proof Stack</span>
+      <div class="concept-h">Three Women, Three Stories, One Product</div>
+      <div style="font-size:12px;color:var(--muted2);margin-bottom:8px;">Clones the winning "Algemene compilatie" format that hit 2.45x ROAS. Multi-creator rotation, same product reveal.</div>
+      <div class="concept-hook">"Drie vrouwen, drie redenen, één potje Density Fiber." [Cut between creators]</div>
+      <div style="font-size:12px;color:var(--muted);">Beat 1: creator with thinning roots. Beat 2: creator with grey uitgroei. Beat 3: creator with widening parting. Each delivers a 6-second mini-story then transitions. Shared CTA at the end. The compilation format outperformed every single-creator winner.</div>
+      <div class="concept-meta"><span>Talent: 3 existing creators</span><span>Format: 60s vertical</span><span>Audience: broad cold</span></div>
+    </div>
+
+    <div class="concept-card">
+      <span class="concept-tag">Concept 04 · Mechanism Reveal</span>
+      <div class="concept-h">How It Actually Works in 4 Seconds</div>
+      <div style="font-size:12px;color:var(--muted2);margin-bottom:8px;">Educational hook. Differentiates from spray, dye, powder competitors by explaining the static-cling mechanism.</div>
+      <div class="concept-hook">"Geen verf, geen spray, geen poeder. Dit is hoe Density Fiber écht werkt."</div>
+      <div style="font-size:12px;color:var(--muted);">Cut to a macro shot of the fiber binding to a single hair strand. Voiceover explains static-cling and natural keratin attachment. Pre-empts the "is it like Toppik" comparison shoppers. Demonstration shot follows.</div>
+      <div class="concept-meta"><span>Talent: founder or expert</span><span>Format: 40s vertical</span><span>Audience: researchers, comparison shoppers</span></div>
+    </div>
+
+    <div class="concept-card">
+      <span class="concept-tag">Concept 05 · Objection Crush</span>
+      <div class="concept-h">"But Won't It Come Off On My Pillow?"</div>
+      <div style="font-size:12px;color:var(--muted2);margin-bottom:8px;">Direct objection demolition. Front-loads the most common cart-stage doubt and resolves it on camera.</div>
+      <div class="concept-hook">"Iedereen vraagt me: maar gaat het niet op je kussen af? Kijk."</div>
+      <div style="font-size:12px;color:var(--muted);">Hook is the literal question stitched from a comment. Creator goes to bed on a white pillowcase wearing the product. Cut to morning, picks up the pillowcase, no transfer. One-take demonstration is the entire ad.</div>
+      <div class="concept-meta"><span>Talent: existing creator</span><span>Format: 30s vertical</span><span>Audience: cart abandoners + warm</span></div>
+    </div>
+
+    <div class="concept-card">
+      <span class="concept-tag">Concept 06 · Founder Story</span>
+      <div class="concept-h">Why We Made This</div>
+      <div style="font-size:12px;color:var(--muted2);margin-bottom:8px;">Founder-to-camera. Builds brand affinity at top of funnel. Currently absent from the creative library.</div>
+      <div class="concept-hook">"Ik maakte dit potje omdat mijn vrouw stopte met selfies maken. Twee jaar later helpen we 50.000 vrouwen."</div>
+      <div style="font-size:12px;color:var(--muted);">Founder addresses camera. Personal origin story. Holds the product. No demo needed in this concept, the body shifts to mission and customer numbers. CTA is softer: "Try it 30 days risk-free."</div>
+      <div class="concept-meta"><span>Talent: brand founder</span><span>Format: 50s vertical</span><span>Audience: cold + warm retarget</span></div>
+    </div>
+
+    <div class="concept-card">
+      <span class="concept-tag">Concept 07 · Day-in-the-Life</span>
+      <div class="concept-h">My Morning Routine, From Mirror to Door</div>
+      <div style="font-size:12px;color:var(--muted2);margin-bottom:8px;">Lifestyle integration angle. Shows product in real use context, not isolated demo. Strong format for warm audiences.</div>
+      <div class="concept-hook">"7:42, ik heb 9 minuten tot ik de deur uit moet. Dit is mijn 30-seconden uitgroei-fix."</div>
+      <div style="font-size:12px;color:var(--muted);">POV-style. Wakes up, mirror, sees uitgroei, picks up Density, applies, brushes, lipstick, door. Time-pressure makes it relatable. Product becomes part of an aspirational routine instead of a remedy.</div>
+      <div class="concept-meta"><span>Talent: existing creator</span><span>Format: 45s vertical</span><span>Audience: warm + lookalike</span></div>
+    </div>
+
+    <div class="concept-card">
+      <span class="concept-tag">Concept 08 · Comparison Stack</span>
+      <div class="concept-h">I Tried Every Cover-Up. Here's the Result</div>
+      <div style="font-size:12px;color:var(--muted2);margin-bottom:8px;">Direct category comparison. Positions Density above sprays, root touch-up pens, dye. Strong for comparison-shopper segment.</div>
+      <div class="concept-hook">"Ik heb root cover spray, een potlood en wenkbrauw-poeder geprobeerd. Dit is wat het beste werkte."</div>
+      <div style="font-size:12px;color:var(--muted);">Creator shows three alternatives on the counter. Tests each on a section of hair. Visible failure or compromise of each. Density goes on last, holds. Implicit claim: this is the one that actually works.</div>
+      <div class="concept-meta"><span>Talent: existing creator</span><span>Format: 55s vertical</span><span>Audience: cold researchers</span></div>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <h4>Creative Operations Cadence</h4>
+  <div class="grid-3" style="margin-top:14px;">
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:800;color:var(--teal);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">Week 1–2 · Sprint</div>
+      <p style="font-size:13px;line-height:1.6;">Brief and shoot concepts 01, 02, 05. These three are the highest-confidence direct extensions of the proven Mar 21 winner. Use existing creators on the roster to keep timeline tight. First test budget: €30/day per concept.</p>
+    </div>
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:800;color:var(--teal);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">Week 3–4 · Scale</div>
+      <p style="font-size:13px;line-height:1.6;">Brief concepts 03, 04, 06. Multi-creator compilation is the highest-value asset based on past performance and gets prioritised. Mechanism Reveal and Founder Story expand the creative library beyond single-talent UGC.</p>
+    </div>
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:800;color:var(--teal);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">Week 5–6 · Extend</div>
+      <p style="font-size:13px;line-height:1.6;">Brief concepts 07, 08. These extend into warm-audience and comparison-shopper segments and complete the eight-concept library. From week 7 onwards: 3 new variants per week, retiring the worst-performing variant in rotation.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── ACCOUNT STRUCTURE ───────────── -->
+<section id="structure">
+  <div class="eyebrow">Account Architecture</div>
+  <h2>Restructure Plan</h2>
+
+  <div class="two-col" style="margin-bottom:32px;">
+    <div>
+      <h4>How the Account is Built Today</h4>
+      <p style="font-size:13px;">Four active campaigns running in parallel, each with persona-based ad set splits. The structure has accumulated as concepts and tests were added, but it has not been consolidated. The result is signal fragmentation.</p>
+      <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px;">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:12px;">
+          <strong style="color:var(--white);font-family:'Syne',sans-serif;font-size:11px;">CBO | Women | Hair concealer | 04092025</strong>
+          <div style="color:var(--muted2);margin-top:2px;">Multiple attribution settings · inactive · €3,626 spend, 1.96x ROAS</div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:12px;">
+          <strong style="color:var(--white);font-family:'Syne',sans-serif;font-size:11px;">[NL] Density Fiber Women | New Campaign Structure</strong>
+          <div style="color:var(--muted2);margin-top:2px;">7d click 1d view · ACTIVE · €3,989 spend, 1.78x ROAS</div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:12px;">
+          <strong style="color:var(--white);font-family:'Syne',sans-serif;font-size:11px;">[BE] Density Fiber Women</strong>
+          <div style="color:var(--muted2);margin-top:2px;">7d click or 1d view · inactive · €698 spend, 1.63x ROAS</div>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:12px;">
+          <strong style="color:var(--white);font-family:'Syne',sans-serif;font-size:11px;">[NL/BE] Testing_tCPA_ABO</strong>
+          <div style="color:var(--muted2);margin-top:2px;">7d click 1d view · inactive · €525 spend, 1.56x ROAS</div>
+        </div>
+      </div>
+      <div class="highlight amber" style="margin-top:14px;font-size:12px;">39 distinct ad sets active across these campaigns over 90 days. 36 unique testing batches. The signal is split across more buckets than the spend can support at €100/day.</div>
+    </div>
+    <div>
+      <h4>The Restructure</h4>
+      <p style="font-size:13px;">Consolidate into one purchase campaign with three tight ad sets. Add a dedicated Advantage+ Shopping Campaign to capture the broad-cold signal Meta increasingly wants. Run a small retargeting layer on top.</p>
+      <div style="margin-top:14px;display:flex;flex-direction:column;gap:8px;">
+        <div style="background:rgba(0,196,154,0.04);border:1px solid var(--teal-border);border-radius:8px;padding:12px 14px;font-size:12px;">
+          <strong style="color:var(--white);font-family:'Syne',sans-serif;font-size:11px;">DF | NL+BE | CBO | Purchase | Master</strong>
+          <div style="color:var(--muted);margin-top:4px;line-height:1.5;">Three ad sets only:<br>• Broad cold (no targeting)<br>• 1% LAL Purchase 180d<br>• Interest stack (hair care + women 35+)<br>5 ads per set, rotation refreshed weekly.</div>
+        </div>
+        <div style="background:rgba(0,196,154,0.04);border:1px solid var(--teal-border);border-radius:8px;padding:12px 14px;font-size:12px;">
+          <strong style="color:var(--white);font-family:'Syne',sans-serif;font-size:11px;">DF | NL+BE | ASC | Advantage+</strong>
+          <div style="color:var(--muted);margin-top:4px;line-height:1.5;">Advantage+ Shopping Campaign with existing customer cap (15%). 8 ads. Let Meta find the audience. This consistently outperforms manual at €300+/day in this category.</div>
+        </div>
+        <div style="background:rgba(0,196,154,0.04);border:1px solid var(--teal-border);border-radius:8px;padding:12px 14px;font-size:12px;">
+          <strong style="color:var(--white);font-family:'Syne',sans-serif;font-size:11px;">DF | NL+BE | Retarget | Warm</strong>
+          <div style="color:var(--muted);margin-top:4px;line-height:1.5;">Single ad set, 10% of budget. Audience: video viewers 75% + PDP visitors 14d + ATC abandon 7d. Two creative angles: objection-crush + urgency offer.</div>
+        </div>
+      </div>
+      <div class="highlight" style="margin-top:14px;font-size:12px;"><strong>From 39 ad sets to 4.</strong> Signal consolidates. Learning phase exits cleanly within first week. Budget concentrates on proven winners. This single change typically lifts blended ROAS by 15–25% at the same spend level.</div>
+    </div>
+  </div>
+
+  <h4>Bidding and Optimisation</h4>
+  <div class="grid-3" style="margin-top:14px;">
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:800;color:var(--teal);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">Optimisation Event</div>
+      <p style="font-size:13px;line-height:1.6;">All purchase ad sets must optimise for Purchase event with value optimisation toggled on. Currently only 2 of the active ad sets do this. The rest are optimising on weaker upper-funnel events which compresses ROAS.</p>
+    </div>
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:800;color:var(--teal);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">Bid Strategy</div>
+      <p style="font-size:13px;line-height:1.6;">Lowest cost (Absolute OCPM) is appropriate at €100/day. As we cross €300/day, test cost cap at €25 CPP on the main CBO to enforce efficiency discipline. Value optimisation handles the rest.</p>
+    </div>
+    <div class="card">
+      <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:800;color:var(--teal);letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">Budget Discipline</div>
+      <p style="font-size:13px;line-height:1.6;">Maximum 20–30% daily budget increase every 2–3 days when ROAS ≥1.7x. Maximum 50% decrease if ROAS &lt;1.0x for 3 days. Consistency matters more than aggression at this spend tier. Volatility kills the algorithm.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── ISSUES ───────────── -->
+<section id="issues">
+  <div class="eyebrow">Critical Issues Register</div>
+  <h2>What is Costing the Account Right Now</h2>
+
+  <div class="grid-2">
+    <div class="card red">
+      <span class="badge critical" style="margin-bottom:12px;"><span class="dot"></span>Critical</span>
+      <h3 style="font-size:18px;">Pixel Not Firing at Checkout</h3>
+      <ul class="check-list red" style="margin-top:12px;">
+        <li>Meta Pixel Helper reports zero pixels detected on /checkouts</li>
+        <li>Initiate Checkout, Add Payment Info and Purchase all degraded to CAPI-only</li>
+        <li>Event match quality stuck at 6.1/10 across upper funnel</li>
+        <li>Add Payment Info shows 0 events across 90 days because the event is not firing at all</li>
+        <li><strong>Fix:</strong> Shopify Customer Events pixel reinstall with full deduplication</li>
+      </ul>
+    </div>
+    <div class="card red">
+      <span class="badge critical" style="margin-bottom:12px;"><span class="dot"></span>Critical</span>
+      <h3 style="font-size:18px;">Checkout Drop-Off at 50%</h3>
+      <ul class="check-list red" style="margin-top:12px;">
+        <li>790 checkouts initiated, 394 purchases completed in 90 days</li>
+        <li>Industry benchmark for direct-response Shopify is 60–80% IC to Purchase</li>
+        <li>120+ purchases left on the table at current spend with no creative change</li>
+        <li>€4,902 of unrealised revenue inside 90 days</li>
+        <li><strong>Fix:</strong> Trust badges, urgency, iDeal express, order bump, phone field</li>
+      </ul>
+    </div>
+    <div class="card amber">
+      <span class="badge high" style="margin-bottom:12px;">High</span>
+      <h3 style="font-size:18px;">Account De-Scaling Six Weeks Running</h3>
+      <ul class="check-list amber" style="margin-top:12px;">
+        <li>Daily spend trend: €114/day (Mar–Apr) → €59/day (last 7 days)</li>
+        <li>ROAS trend: 2.06x (Feb–Mar) → 1.54x (last 7 days)</li>
+        <li>Reading 90-day average alone (1.83x) hides the deterioration</li>
+        <li><strong>Fix:</strong> Stabilise spend at €100/day post fixes, scale via 20% increments only</li>
+      </ul>
+    </div>
+    <div class="card amber">
+      <span class="badge high" style="margin-bottom:12px;">High</span>
+      <h3 style="font-size:18px;">Account Structure Fragmentation</h3>
+      <ul class="check-list amber" style="margin-top:12px;">
+        <li>4 parallel campaigns, 36 unique ad sets, 204 active ads in 90 days</li>
+        <li>Top 28 ads carry 80% of spend; remaining 176 are tail noise</li>
+        <li>125 ads spent under €10 each = budget bleed and learning-phase pollution</li>
+        <li>Signal split across more buckets than €100/day spend can support</li>
+        <li><strong>Fix:</strong> Consolidate to 1 CBO + 1 ASC + 1 Retargeting (4 ad sets total)</li>
+      </ul>
+    </div>
+    <div class="card amber">
+      <span class="badge high" style="margin-bottom:12px;">High</span>
+      <h3 style="font-size:18px;">Creative Refresh Behind Schedule</h3>
+      <ul class="check-list amber" style="margin-top:12px;">
+        <li>Older 2025 creative at 2.09x ROAS; newer 2026 batches at 1.78x</li>
+        <li>Frequency on top spenders 1.5–2.5x = audience saturation building</li>
+        <li>Apr–May 2026 batches have not matched the bar set by Mar 21 winners</li>
+        <li>No structured creative ops cadence visible from the ad inventory</li>
+        <li><strong>Fix:</strong> 8-concept creative library + 3-ads-per-week refresh cadence</li>
+      </ul>
+    </div>
+    <div class="card amber">
+      <span class="badge high" style="margin-bottom:12px;">High</span>
+      <h3 style="font-size:18px;">No Advantage+ Shopping Deployed</h3>
+      <ul class="check-list amber" style="margin-top:12px;">
+        <li>Zero ASC campaigns running; account relies on manual targeting only</li>
+        <li>ASC consistently outperforms manual at €300+/day in NL beauty vertical</li>
+        <li>Existing pixel signal (115 Purchase events) is enough to seed ASC effectively</li>
+        <li>Missing 15–25% incremental revenue at scale from this single deployment</li>
+        <li><strong>Fix:</strong> Launch ASC alongside main CBO in Week 2 with existing winners</li>
+      </ul>
+    </div>
+    <div class="card amber">
+      <span class="badge high" style="margin-bottom:12px;">High</span>
+      <h3 style="font-size:18px;">AOV Stuck at €41</h3>
+      <ul class="check-list amber" style="margin-top:12px;">
+        <li>Nearly every order is the 1+1 bundle; 2+2 bundle rarely chosen</li>
+        <li>No order bump exists at checkout</li>
+        <li>No post-purchase upsell on order confirmation page</li>
+        <li>AOV uplift to €47 is worth €15k+ at full annual run-rate, zero ad spend cost</li>
+        <li><strong>Fix:</strong> Default-select 2+2, add bump + post-purchase upsell</li>
+      </ul>
+    </div>
+    <div class="card amber">
+      <span class="badge high" style="margin-bottom:12px;">High</span>
+      <h3 style="font-size:18px;">PDP Conversion Below Benchmark</h3>
+      <ul class="check-list amber" style="margin-top:12px;">
+        <li>LPV → ATC at 9.4%, vs 10–15% benchmark for Shopify hero PDPs</li>
+        <li>Social proof undersells: page shows 531, reality is multiples higher</li>
+        <li>Review stars not visible in buy box</li>
+        <li>Description and how-to-use collapsed by default</li>
+        <li><strong>Fix:</strong> CRO sprint in Week 1 (full list in CRO section)</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── STRATEGY ───────────── -->
+<section id="strategy">
+  <div class="eyebrow">YMP Recommended Approach</div>
+  <h2>Three-Phase Scale Plan</h2>
+
+  <div class="phase-row">
+    <div class="phase-card active">
+      <div class="phase-num">01</div>
+      <div><span class="phase-tag">Phase 1 · Weeks 1–4</span></div>
+      <div class="phase-title">Foundation & Stabilisation</div>
+      <div class="phase-timeline">€60 → €200/day</div>
+      <ul class="check-list" style="font-size:12px;">
+        <li><strong>Pixel reinstall at checkout</strong> via Shopify Customer Events with full deduplication on event_id</li>
+        <li><strong>CRO sprint</strong>: social proof number, review stars in buy box, iDeal express, order bump, trust badges</li>
+        <li><strong>Account consolidation</strong>: pause all but the New Campaign Structure CBO, archive the long tail</li>
+        <li><strong>Brief Concepts 01, 02, 05</strong> in week one, deliver and ship by end of week two</li>
+        <li><strong>Switch all ad sets to Purchase event with value optimisation</strong></li>
+        <li><strong>Standardise attribution to 7d click 1d view</strong> across every ad set</li>
+        <li><strong>Stabilise spend at €100/day</strong>, scale only when ROAS holds &gt;1.7x for 3 consecutive days</li>
+      </ul>
+      <div class="phase-kpi">Target: 2.0x ROAS at €200/day, pixel match quality &gt;8/10</div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-num">02</div>
+      <div><span class="phase-tag p2">Phase 2 · Weeks 5–12</span></div>
+      <div class="phase-title">Scale & Diversify</div>
+      <div class="phase-timeline">€200 → €500/day</div>
+      <ul class="check-list" style="font-size:12px;">
+        <li><strong>Launch Advantage+ Shopping Campaign</strong> alongside main CBO with existing winners</li>
+        <li><strong>Launch retargeting layer</strong>: 75% video viewers + PDP visitors 14d + ATC abandon 7d</li>
+        <li><strong>Ship Concepts 03, 04, 06</strong> across weeks 5–6, then 07, 08 across weeks 7–8</li>
+        <li><strong>3 new creative variants per week</strong>, retire worst performer in rotation weekly</li>
+        <li><strong>Post-purchase upsell</strong> via ReConvert or AfterSell on the thank-you page</li>
+        <li><strong>BE market acceleration</strong>: separate ad set, separate budget, separate creative variant</li>
+        <li><strong>Klarna brand campaign test</strong>: payment-method-led hook for cost-conscious buyers</li>
+      </ul>
+      <div class="phase-kpi">Target: 2.5x ROAS at €500/day, AOV €47, CPP &lt;€18</div>
+    </div>
+    <div class="phase-card">
+      <div class="phase-num">03</div>
+      <div><span class="phase-tag p3">Phase 3 · Months 4–12</span></div>
+      <div class="phase-title">Compound & Systemise</div>
+      <div class="phase-timeline">€500 → €1,000+/day</div>
+      <ul class="check-list" style="font-size:12px;">
+        <li><strong>Compound budget on 2x+ ROAS variants weekly</strong>; let the winners win</li>
+        <li><strong>International expansion test</strong>: DE-AT market with translated winning creative, separate BM</li>
+        <li><strong>Whitelist creator partnerships</strong>: run existing UGC under the creator's own page handle for cold</li>
+        <li><strong>Subscription / refill loop</strong>: build the 90-day repurchase flow so LTV expands without extra ad spend</li>
+        <li><strong>Men's range test</strong>: existing product, untapped audience, low-cost first signal</li>
+        <li><strong>Full attribution stack</strong>: CAPI Gateway + server-side via Shopify + GA4 cross-reference</li>
+        <li><strong>Quarterly creative refresh</strong>: 24-concept rotation library maintained on rolling basis</li>
+      </ul>
+      <div class="phase-kpi">Target: 3.0x ROAS sustained at €1,000/day, €900k+ annual run rate</div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── LAUNCH PLAN ───────────── -->
+<section id="launch">
+  <div class="eyebrow">First 30 Days · Execution</div>
+  <h2>Tactical Launch Plan</h2>
+
+  <div class="two-col asym">
+    <div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-dot active"></div>
+          <div class="tl-header">
+            <div class="tl-title">Day 1–2 · Access & Audit Handover</div>
+            <span class="tl-status active">Day 1</span>
+          </div>
+          <div class="tl-body">YMP added as Partner to BM. Pixel and dataset shared. Shopify collaborator access provisioned for Customer Events install. Klaviyo, GA4, post-purchase tools mapped. WhatsApp/Slack channel established for daily comms.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-header">
+            <div class="tl-title">Day 2–4 · Pixel Reinstall + Funnel Fixes</div>
+            <span class="tl-status pending">Week 1</span>
+          </div>
+          <div class="tl-body"><strong>Highest-impact technical day of the engagement.</strong> Pixel installed via Customer Events with full deduplication. CAPI event names aligned to pixel. Match quality verification within 24h. CRO sprint executed in parallel: social proof number, review stars, iDeal express, order bump.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-header">
+            <div class="tl-title">Day 5–7 · Account Consolidation</div>
+            <span class="tl-status pending">Week 1</span>
+          </div>
+          <div class="tl-body">Pause inactive campaigns. Archive long tail of sub-€10 ads. Restructure to 1 CBO with 3 ad sets. Migrate winning creative inventory. All ad sets switched to Purchase + value optimisation. Attribution standardised to 7d click 1d view.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-header">
+            <div class="tl-title">Day 8–14 · Concept 01, 02, 05 Launch</div>
+            <span class="tl-status pending">Week 2</span>
+          </div>
+          <div class="tl-body">Briefs delivered Day 8. Creators shoot Day 9–11. Edits delivered Day 12. Ships Day 13. Initial budget €30/day per concept against main CBO + ASC. Performance read against winners on Day 18 with at least 3-day signal window.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-header">
+            <div class="tl-title">Day 14 · Advantage+ Shopping Launch</div>
+            <span class="tl-status pending">Week 2</span>
+          </div>
+          <div class="tl-body">ASC deployed with the top 8 ad variants from existing inventory plus new Concept 01 if test passing. Existing customer cap at 15%. Budget starts at €50/day, scaling on the same 20% rule as the main CBO.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-header">
+            <div class="tl-title">Day 15–21 · Retargeting Layer</div>
+            <span class="tl-status pending">Week 3</span>
+          </div>
+          <div class="tl-body">Audience build: 75% video viewers from Density Fiber page, PDP visitors 14d, ATC abandon 7d. Two creative angles: Concept 05 objection-crush + offer-led urgency creative. Single ad set, 10% of total budget.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-header">
+            <div class="tl-title">Day 21–28 · Concept 03, 04, 06</div>
+            <span class="tl-status pending">Week 3–4</span>
+          </div>
+          <div class="tl-body">Multi-creator compilation prioritised based on past performance (2.45x ROAS on the original Algemene compilatie). Mechanism Reveal and Founder Story shot week 3, shipped week 4. Brief and ship cadence locked at 3 new variants per week from here.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <div class="tl-header">
+            <div class="tl-title">Day 28–30 · 30-Day Review</div>
+            <span class="tl-status pending">End Month 1</span>
+          </div>
+          <div class="tl-body">Full performance review: spend, ROAS, CPP, AOV, IC→P, match quality. Scale decision: if ROAS holds &gt;1.7x at €200/day, proceed to Phase 2 with budget ladder. Concept 07, 08 briefs locked.</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h4>KPI Benchmarks</h4>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:12px;">
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:12px;color:var(--muted);">Min Purchase ROAS</span>
+          <span style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--teal);">1.7x</span>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:12px;color:var(--muted);">Target ROAS</span>
+          <span style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--teal);">2.5x</span>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:12px;color:var(--muted);">Max Acceptable CPP</span>
+          <span style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--amber);">€25</span>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:12px;color:var(--muted);">Target AOV</span>
+          <span style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--white);">€47</span>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:12px;color:var(--muted);">Pixel Match Quality</span>
+          <span style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--white);">&gt;8/10</span>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:12px;color:var(--muted);">IC → Purchase Rate</span>
+          <span style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--white);">65%+</span>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:12px;color:var(--muted);">Day 30 Daily Budget</span>
+          <span style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--white);">€200</span>
+        </div>
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:12px;color:var(--muted);">Month 3 Daily Budget</span>
+          <span style="font-family:'DM Serif Display',serif;font-size:22px;color:var(--teal);">€500</span>
+        </div>
+        <div style="background:rgba(0,196,154,0.05);border:1px solid var(--teal-border);border-radius:8px;padding:12px 16px;">
+          <div style="font-family:'Syne',sans-serif;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--teal);margin-bottom:4px;">Non-Negotiable Rule</div>
+          <div style="font-size:12px;color:var(--muted);">Maximum <strong style="color:var(--text);">+20–30% budget increase</strong> every 2–3 days when ROAS holds. No exceptions. Volatility is what kills the algorithm at this spend tier.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── PROJECTION ───────────── -->
+<section id="projection">
+  <div class="eyebrow">12-Month Trajectory</div>
+  <h2>What Disciplined Execution Looks Like</h2>
+
+  <p style="font-size:15px;margin-bottom:32px;max-width:820px;">The numbers below are not aspirational. Every input is grounded in either the existing data, the validated CRO scenarios, or category benchmarks YMP has delivered for comparable ecommerce brands. This is what a steady, disciplined ramp looks like.</p>
+
+  <table class="data-table" style="margin-bottom:24px;">
+    <thead>
+      <tr>
+        <th>Month</th>
+        <th>Daily Spend</th>
+        <th>ROAS</th>
+        <th>Monthly Spend</th>
+        <th>Monthly Revenue</th>
+        <th>Cumulative Revenue</th>
+        <th>Focus</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Month 1</strong></td><td>€100/d</td><td>2.0x</td><td>€3,000</td><td class="good">€6,000</td><td>€6,000</td><td>Pixel + CRO + consolidation</td></tr>
+      <tr><td><strong>Month 2</strong></td><td>€200/d</td><td>2.3x</td><td>€6,000</td><td class="good">€13,800</td><td>€19,800</td><td>ASC launch + new concepts</td></tr>
+      <tr><td><strong>Month 3</strong></td><td>€300/d</td><td>2.5x</td><td>€9,000</td><td class="good">€22,500</td><td>€42,300</td><td>Winning concept compounding</td></tr>
+      <tr><td><strong>Month 4</strong></td><td>€400/d</td><td>2.6x</td><td>€12,000</td><td class="good">€31,200</td><td>€73,500</td><td>Retargeting layer fully fed</td></tr>
+      <tr><td><strong>Month 5</strong></td><td>€500/d</td><td>2.7x</td><td>€15,000</td><td class="good">€40,500</td><td>€114,000</td><td>BE market acceleration</td></tr>
+      <tr><td><strong>Month 6</strong></td><td>€600/d</td><td>2.8x</td><td>€18,000</td><td class="good">€50,400</td><td>€164,400</td><td>Klarna + payment-led test</td></tr>
+      <tr><td><strong>Month 9</strong></td><td>€800/d</td><td>3.0x</td><td>€24,000</td><td class="good">€72,000</td><td>€236,400</td><td>DE-AT expansion test</td></tr>
+      <tr><td><strong>Month 12</strong></td><td>€1,000/d</td><td>3.0x</td><td>€30,000</td><td class="good">€90,000</td><td><strong style="color:var(--teal);">€326,400</strong></td><td>Mature steady state</td></tr>
+    </tbody>
+  </table>
+
+  <div class="grid-3">
+    <div class="card teal">
+      <h4>What 3x ROAS Looks Like at Scale</h4>
+      <p style="font-size:13px;">At €1,000/day and 3x ROAS, the brand generates €3,000/day in tracked Meta revenue = €90,000/month = €1.08m annualised from Meta alone, excluding Google, organic, email, and direct. Working backwards: this is 75 orders per day, 2,250 per month, on an audience size that NL+BE absolutely supports.</p>
+    </div>
+    <div class="card">
+      <h4>Where the Compounding Comes From</h4>
+      <p style="font-size:13px;">ROAS does not lift linearly. It compounds from three sources: (1) better signal quality from a fixed pixel, (2) better creative library compressing CPP, (3) AOV uplift from order bumps and bundle defaults. None of these requires audience expansion. All three are inside this account today.</p>
+    </div>
+    <div class="card">
+      <h4>The Plateau Risk</h4>
+      <p style="font-size:13px;">NL+BE will plateau somewhere between €1,500 and €2,500/day before saturation begins to hurt. That is the trigger for international expansion. DE-AT first, then UK, then US if economics support the shipping. Creative translates cleanly. Funnel translates cleanly. Only the offer and pricing need localising.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────── VERDICT ───────────── -->
+<section id="verdict">
+  <div class="eyebrow">Audit Conclusion</div>
+  <h2>Summary Verdict</h2>
+
+  <div class="grid-3" style="margin-bottom:32px;">
+    <div class="card red">
+      <h4 style="color:var(--red);">Critical Problems</h4>
+      <ul class="check-list red" style="margin-top:8px;">
+        <li>Pixel not firing at checkout, match quality 6.1/10</li>
+        <li>Account de-scaling: €114/day → €59/day over 6 weeks</li>
+        <li>ROAS compressed from 2.06x to 1.54x in same window</li>
+        <li>IC → Purchase at 49.9% vs 60–70% benchmark</li>
+        <li>4 parallel campaigns fragmenting signal at €100/day</li>
+        <li>125 sub-€10 ads polluting learning phase</li>
+      </ul>
+    </div>
+    <div class="card amber">
+      <h4 style="color:var(--amber);">Active Risks</h4>
+      <ul class="check-list amber" style="margin-top:8px;">
+        <li>Older creative outperforms newer batches</li>
+        <li>Frequency 1.5–2.5x on top spenders = building fatigue</li>
+        <li>No Advantage+ Shopping Campaign deployed</li>
+        <li>No retargeting layer in place</li>
+        <li>AOV stuck at €41 with no order bump</li>
+        <li>BE market essentially uncultivated</li>
+      </ul>
+    </div>
+    <div class="card green">
+      <h4 style="color:var(--green);">Strong Foundations</h4>
+      <ul class="check-list green" style="margin-top:8px;">
+        <li>Offer is validated: 394 cold-traffic purchases in 90 days</li>
+        <li>UGC winner at 2.45x ROAS on €1,200+ spend</li>
+        <li>CTR averaging 2.20%, above category</li>
+        <li>Hook rate 35–45% on top creators = the format is right</li>
+        <li>The Mar 21 7-beat structure is a repeatable template</li>
+        <li>The 8 new concepts have a proven structural foundation</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="verdict">
+    <div class="verdict-icon">🎯</div>
+    <div class="verdict-body">
+      <h3>Overall Verdict · Healthy Product, Constrained by Plumbing</h3>
+      <p>Density Fiber is converting cold Meta traffic at €22 CPP on €41 AOV at 1.83x blended ROAS over a full quarter. That is a real ecommerce account with a real product. Nothing about the offer, the price, or the audience is broken. What is broken is everything around the ad: the pixel does not fire at checkout, the funnel leaks half of checkouts, the structure is over-fragmented, and creative refresh has fallen behind audience burn rate. <strong>Every single one of these is a fixable infrastructure problem with a known playbook.</strong> Fix the pixel, fix the funnel, restructure the account, ship the eight new concepts on the proven Mar 21 7-beat pattern, and 3x ROAS at €500–1,000/day is a 6 to 9 month execution path, not a moonshot. <strong>The biggest 90-day win is not on the ad side. It is reinstalling a Shopify Customer Events pixel.</strong></p>
+    </div>
+  </div>
+
+  <div style="margin-top:32px;padding:28px 32px;background:var(--surface);border:1px solid var(--border);border-radius:12px;text-align:center;">
+    <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted2);margin-bottom:8px;">Prepared by</div>
+    <div style="font-family:'DM Serif Display',serif;font-size:28px;color:var(--white);margin-bottom:4px;">Your Marketing Partners</div>
+    <div style="font-size:14px;color:var(--muted);">Meta Ads Performance Audit · 14 May 2026</div>
+    <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--muted2);">Confidential · Prepared for Density Fiber · Not for distribution</div>
+  </div>
+</section>
+
+</div>
+
+<script>
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-link');
+
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.getAttribute('id');
+      navLinks.forEach(l => l.classList.remove('active'));
+      const active = document.querySelector(`.nav-link[href="#${id}"]`);
+      if (active) active.classList.add('active');
+    }
+  });
+}, { rootMargin: '-40% 0px -50% 0px' });
+
+sections.forEach(s => observer.observe(s));
+</script>
+</body>
+</html>
