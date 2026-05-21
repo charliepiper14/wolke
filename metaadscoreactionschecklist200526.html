@@ -1,0 +1,2142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Density Fiber — Meta Ads Implementation Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,800&family=JetBrains+Mono:wght@400;500;700&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0e0c;
+    --bg-2: #161410;
+    --paper: #f5f1e8;
+    --ink: #0f0e0c;
+    --rule: #2a2620;
+    --rule-soft: #e6dfd0;
+    --accent: #e8c547;      /* gold */
+    --accent-2: #d94f3a;    /* terra */
+    --accent-3: #2d7d6f;    /* deep teal */
+    --muted: #8a8275;
+    --green: #4a8a4a;
+    --red: #c2412f;
+    --amber: #d49b1a;
+    --shadow: 0 1px 0 rgba(0,0,0,0.04), 0 12px 30px -10px rgba(15,14,12,0.18);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter Tight', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(circle at 20% 0%, rgba(232,197,71,0.06), transparent 40%),
+      radial-gradient(circle at 80% 100%, rgba(45,125,111,0.05), transparent 40%);
+  }
+
+  /* Header */
+  .masthead {
+    background: var(--bg);
+    color: var(--paper);
+    padding: 48px 56px 64px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 4px solid var(--accent);
+  }
+  .masthead::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(245,241,232,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,241,232,0.025) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+  }
+  .masthead-inner { position: relative; max-width: 1280px; margin: 0 auto; }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(245,241,232,0.15);
+  }
+  h1.title {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(40px, 5.4vw, 76px);
+    line-height: 1.02;
+    letter-spacing: -0.025em;
+    max-width: 16ch;
+    margin-bottom: 24px;
+  }
+  h1.title em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+  .subtitle {
+    font-size: 17px;
+    color: rgba(245,241,232,0.7);
+    max-width: 62ch;
+    margin-bottom: 36px;
+    line-height: 1.6;
+  }
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 36px;
+    padding-top: 28px;
+    border-top: 1px solid rgba(245,241,232,0.12);
+  }
+  .meta-cell {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+  .meta-cell .label {
+    color: var(--accent);
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    font-size: 10px;
+  }
+  .meta-cell .value {
+    color: var(--paper);
+    font-size: 14px;
+  }
+
+  /* Snapshot bar */
+  .snapshot {
+    background: var(--bg-2);
+    color: var(--paper);
+    padding: 32px 56px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .snapshot-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 0;
+  }
+  .stat {
+    padding: 8px 24px;
+    border-left: 1px solid rgba(245,241,232,0.1);
+  }
+  .stat:first-child { border-left: none; padding-left: 0; }
+  .stat .num {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: var(--paper);
+    line-height: 1.1;
+  }
+  .stat .num .small { font-size: 18px; color: var(--accent); }
+  .stat .lbl {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(245,241,232,0.5);
+    margin-top: 6px;
+  }
+  .stat .trend {
+    font-size: 11px;
+    margin-top: 4px;
+    color: var(--accent);
+  }
+  .stat .trend.bad { color: #e88a7d; }
+
+  /* Main container */
+  main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 56px;
+  }
+
+  /* TOC */
+  .toc {
+    background: white;
+    border: 1px solid var(--rule-soft);
+    padding: 28px 32px;
+    margin-bottom: 64px;
+    box-shadow: var(--shadow);
+    border-radius: 2px;
+  }
+  .toc-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+  .toc-list {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px 32px;
+  }
+  .toc-list li {
+    font-family: 'Fraunces', serif;
+    font-size: 16px;
+    display: flex;
+    gap: 14px;
+    align-items: baseline;
+  }
+  .toc-list .n {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent-2);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .toc-list a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .toc-list a:hover { border-color: var(--accent-2); }
+  .progress-mini {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px dashed var(--rule-soft);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .progress-mini .bar {
+    flex: 1;
+    height: 6px;
+    background: var(--rule-soft);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-mini .fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-3), var(--accent));
+    transition: width 0.4s ease;
+  }
+  .progress-mini .pct {
+    color: var(--ink);
+    font-weight: 700;
+    min-width: 70px;
+    text-align: right;
+  }
+
+  /* Section */
+  section {
+    margin-bottom: 80px;
+    scroll-margin-top: 24px;
+  }
+  .section-head {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 32px;
+    align-items: baseline;
+    padding-bottom: 20px;
+    margin-bottom: 32px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    letter-spacing: 0.1em;
+    color: var(--accent-2);
+    font-weight: 700;
+  }
+  h2.section-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 38px;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+  .section-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    padding: 5px 10px;
+    border: 1px solid var(--rule-soft);
+    color: var(--muted);
+    border-radius: 2px;
+  }
+  .section-tag.critical { border-color: var(--accent-2); color: var(--accent-2); }
+  .section-tag.high { border-color: var(--amber); color: var(--amber); }
+  .section-tag.scale { border-color: var(--accent-3); color: var(--accent-3); }
+
+  .lede {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--ink);
+    max-width: 78ch;
+    margin-bottom: 36px;
+    font-weight: 400;
+  }
+  .lede strong {
+    background: linear-gradient(transparent 60%, rgba(232,197,71,0.5) 60%);
+    font-weight: 500;
+  }
+
+  /* Insight callouts */
+  .insight {
+    background: white;
+    padding: 22px 26px;
+    margin-bottom: 32px;
+    border: 1px solid var(--rule-soft);
+    border-left: 6px solid var(--accent);
+    box-shadow: var(--shadow);
+  }
+  .insight.warn { border-left-color: var(--accent-2); }
+  .insight.good { border-left-color: var(--green); }
+  .insight h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .insight .body {
+    font-size: 15px;
+    color: var(--ink);
+    line-height: 1.6;
+  }
+  .insight .body strong { font-weight: 700; color: var(--accent-2); }
+  .insight .data {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--rule-soft);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .insight .data span strong { color: var(--ink); }
+
+  /* Task cards */
+  .tasks { display: flex; flex-direction: column; gap: 14px; }
+  .task {
+    background: white;
+    border: 1px solid var(--rule-soft);
+    padding: 22px 26px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 20px;
+    align-items: flex-start;
+    transition: all 0.2s ease;
+    position: relative;
+    cursor: pointer;
+  }
+  .task:hover {
+    border-color: var(--accent-3);
+    transform: translateX(2px);
+    box-shadow: var(--shadow);
+  }
+  .task.done {
+    background: #faf7ed;
+    border-color: var(--rule-soft);
+    opacity: 0.65;
+  }
+  .task.done .task-body, .task.done .task-meta { text-decoration: line-through; }
+  .task.done .check { background: var(--green); border-color: var(--green); }
+  .task.done .check::after {
+    content: '';
+    position: absolute;
+    left: 8px; top: 3px;
+    width: 8px; height: 14px;
+    border: solid white;
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+  }
+  .check {
+    width: 26px; height: 26px;
+    border: 2px solid var(--ink);
+    border-radius: 2px;
+    background: white;
+    flex-shrink: 0;
+    position: relative;
+    margin-top: 2px;
+    transition: all 0.2s;
+  }
+  .task:hover .check { border-color: var(--accent-3); }
+  .task-content { min-width: 0; }
+  .task-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+  .task-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+  .task-title {
+    font-family: 'Fraunces', serif;
+    font-size: 19px;
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--ink);
+  }
+  .badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 3px 8px;
+    border-radius: 2px;
+    font-weight: 700;
+  }
+  .badge.now { background: var(--accent-2); color: white; }
+  .badge.week { background: var(--amber); color: var(--ink); }
+  .badge.scale { background: var(--accent-3); color: white; }
+  .badge.cro { background: #5b4ba8; color: white; }
+  .badge.creative { background: var(--ink); color: var(--accent); }
+  .badge.copy { background: var(--accent); color: var(--ink); }
+
+  .task-body {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--ink);
+    margin-top: 2px;
+  }
+  .task-body p { margin-bottom: 8px; }
+  .task-body ul {
+    list-style: none;
+    margin: 8px 0;
+    padding-left: 0;
+  }
+  .task-body ul li {
+    padding: 4px 0 4px 22px;
+    position: relative;
+    font-size: 14px;
+  }
+  .task-body ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--accent-2);
+    font-weight: 700;
+  }
+  .task-body code {
+    background: #faf6e8;
+    border: 1px solid var(--rule-soft);
+    padding: 1px 6px;
+    border-radius: 2px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--accent-2);
+  }
+  .task-body .why {
+    margin-top: 12px;
+    padding: 10px 14px;
+    background: #faf6e8;
+    border-left: 3px solid var(--accent);
+    font-size: 13px;
+    color: #5a4f30;
+    line-height: 1.55;
+  }
+  .task-body .why strong { color: var(--ink); }
+
+  .task-meta {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-align: right;
+    line-height: 1.6;
+    flex-shrink: 0;
+    min-width: 110px;
+  }
+  .task-meta .when {
+    color: var(--ink);
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+
+  /* Sub-task lists for setup */
+  .substeps {
+    margin-top: 14px;
+    counter-reset: step;
+    list-style: none;
+    border-top: 1px dashed var(--rule-soft);
+    padding-top: 14px;
+  }
+  .substep {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 12px;
+    padding: 8px 0;
+    counter-increment: step;
+    align-items: flex-start;
+  }
+  .substep::before {
+    content: counter(step, decimal-leading-zero);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--accent-2);
+    font-weight: 700;
+    padding-top: 3px;
+  }
+  .substep-text { font-size: 13.5px; line-height: 1.55; }
+  .substep-text strong { color: var(--ink); }
+
+  /* Copy block (for ad copy reuse) */
+  .copy-block {
+    background: #faf6e8;
+    border: 1px solid var(--rule-soft);
+    padding: 18px 22px;
+    margin: 14px 0;
+    font-family: 'Inter Tight', sans-serif;
+    font-size: 13.5px;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    color: var(--ink);
+    border-radius: 2px;
+    position: relative;
+  }
+  .copy-block::before {
+    content: 'AD COPY';
+    position: absolute;
+    top: -9px;
+    left: 14px;
+    background: var(--ink);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    padding: 2px 8px;
+    border-radius: 1px;
+  }
+  .copy-block .hl {
+    background: rgba(232,197,71,0.5);
+    padding: 0 2px;
+  }
+  .copy-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 24px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--rule-soft);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .copy-fields b { color: var(--ink); display: block; margin-bottom: 2px; }
+
+  /* Tables */
+  .reel-grid {
+    background: white;
+    border: 1px solid var(--rule-soft);
+    margin: 18px 0;
+    overflow: hidden;
+  }
+  .reel-grid table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  .reel-grid th {
+    text-align: left;
+    padding: 12px 14px;
+    background: var(--bg);
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .reel-grid td {
+    padding: 14px;
+    border-top: 1px solid var(--rule-soft);
+    vertical-align: top;
+  }
+  .reel-grid tr:nth-child(even) td { background: #fbf8ef; }
+  .reel-grid .name {
+    font-family: 'Fraunces', serif;
+    font-size: 15px;
+    font-weight: 500;
+  }
+  .reel-grid .small { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
+
+  /* Sticky progress */
+  .sticky-progress {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    background: var(--bg);
+    color: var(--paper);
+    padding: 14px 22px;
+    border-radius: 999px;
+    box-shadow: 0 16px 40px -8px rgba(15,14,12,0.4);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    border: 1px solid var(--accent);
+  }
+  .sticky-progress .ring {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: conic-gradient(var(--accent) 0%, rgba(245,241,232,0.15) 0%);
+    display: grid;
+    place-items: center;
+    position: relative;
+  }
+  .sticky-progress .ring::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    background: var(--bg);
+    border-radius: 50%;
+  }
+  .sticky-progress .ring span {
+    position: relative;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .reset-btn {
+    background: transparent;
+    border: 1px solid rgba(245,241,232,0.25);
+    color: rgba(245,241,232,0.7);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    cursor: pointer;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .reset-btn:hover { background: rgba(245,241,232,0.1); color: var(--paper); }
+
+  /* Footer */
+  footer {
+    background: var(--bg);
+    color: rgba(245,241,232,0.5);
+    padding: 48px 56px;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border-top: 4px solid var(--accent);
+  }
+  footer span { color: var(--accent); }
+
+  @media (max-width: 900px) {
+    .masthead, .snapshot, main, footer { padding: 32px 24px; }
+    .snapshot-inner { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .stat { border-left: none; padding: 0; border-top: 1px solid rgba(245,241,232,0.1); padding-top: 14px; }
+    .stat:first-child, .stat:nth-child(2) { border-top: none; padding-top: 0; }
+    .toc-list { grid-template-columns: 1fr; }
+    .section-head { grid-template-columns: 1fr; gap: 8px; }
+    .task { grid-template-columns: auto 1fr; }
+    .task-meta { grid-column: 2; text-align: left; margin-top: 8px; }
+    .copy-fields { grid-template-columns: 1fr; }
+  }
+  @media print {
+    .sticky-progress { display: none; }
+    .task { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="eyebrow">Density Fiber · NL · Implementation Blueprint · Cycle 01</div>
+    <h1 class="title">From <em>1.75x</em> blended to <em>2.5x+</em> at scale, without breaking the winners.</h1>
+    <p class="subtitle">A precision optimisation and creative scaling plan built on the last 30 days of account data, the May audit consensus, and what the Gino-Charles thread has already locked in. Every action below is checked against the numbers, sequenced for delivery, and tied to a measurable outcome.</p>
+    <div class="meta-row">
+      <div class="meta-cell"><div class="label">Window analysed</div><div class="value">21 Apr → 20 May 2026</div></div>
+      <div class="meta-cell"><div class="label">Account spend</div><div class="value">€2,366.56</div></div>
+      <div class="meta-cell"><div class="label">Account ROAS</div><div class="value">1.75x blended</div></div>
+      <div class="meta-cell"><div class="label">Break-even</div><div class="value">~1.66x · CPP €23.50</div></div>
+      <div class="meta-cell"><div class="label">Target</div><div class="value">2.6x · CPP €15-16</div></div>
+      <div class="meta-cell"><div class="label">Owner</div><div class="value">Charles Piper (DFY)</div></div>
+    </div>
+  </div>
+</header>
+
+<div class="snapshot">
+  <div class="snapshot-inner">
+    <div class="stat">
+      <div class="num">€2,367</div>
+      <div class="lbl">30d Spend</div>
+      <div class="trend">Main CBO carrying 79% of it</div>
+    </div>
+    <div class="stat">
+      <div class="num">102</div>
+      <div class="lbl">Purchases · 30d</div>
+      <div class="trend">€23.20 blended CPP</div>
+    </div>
+    <div class="stat">
+      <div class="num">€4,148</div>
+      <div class="lbl">Revenue · 30d</div>
+      <div class="trend">1.75x ROAS</div>
+    </div>
+    <div class="stat">
+      <div class="num">68<span class="small">%</span></div>
+      <div class="lbl">Spend on top 2 ads</div>
+      <div class="trend bad">Hero concentration risk</div>
+    </div>
+    <div class="stat">
+      <div class="num">9.65<span class="small">%</span></div>
+      <div class="lbl">LPV → ATC</div>
+      <div class="trend bad">Soft. Benchmark 11%+</div>
+    </div>
+    <div class="stat">
+      <div class="num">53<span class="small">%</span></div>
+      <div class="lbl">IC → Purchase</div>
+      <div class="trend">Recovering, more headroom</div>
+    </div>
+  </div>
+</div>
+
+<main>
+
+  <div class="toc">
+    <div class="toc-title">⏤ Blueprint Index ⏤</div>
+    <ul class="toc-list">
+      <li><span class="n">01</span><a href="#sec-1">Account housekeeping & pixel</a></li>
+      <li><span class="n">02</span><a href="#sec-2">Existing ad optimisation</a></li>
+      <li><span class="n">03</span><a href="#sec-3">Structure: ABO test, CBO scale</a></li>
+      <li><span class="n">04</span><a href="#sec-4">6 new YMP reels — launch</a></li>
+      <li><span class="n">05</span><a href="#sec-5">Cassidy & Lotte UGC + Partnership</a></li>
+      <li><span class="n">06</span><a href="#sec-6">Scaling protocol (Day 1–14)</a></li>
+      <li><span class="n">07</span><a href="#sec-7">CRO follow-through (off Meta)</a></li>
+      <li><span class="n">08</span><a href="#sec-8">Tracking, reporting, kill rules</a></li>
+      <li><span class="n">09</span><a href="#sec-9">Ad naming reference</a></li>
+    </ul>
+    <div class="progress-mini">
+      <span>BLUEPRINT PROGRESS</span>
+      <div class="bar"><div class="fill" id="progBar"></div></div>
+      <span class="pct" id="progPct">0 / 0</span>
+    </div>
+  </div>
+
+  <!-- SECTION 1 -->
+  <section id="sec-1">
+    <div class="section-head">
+      <div class="section-num">/ 01</div>
+      <h2 class="section-title">Account housekeeping & pixel cleanup</h2>
+      <span class="section-tag critical">Do first · Day 0–2</span>
+    </div>
+
+    <p class="lede">Before we touch creative or structure, the account needs a clean baseline. The pixel was disconnected on the client side the entire last cycle — Meta has been optimising on partial signal. Three legacy ad sets are still draining cents on dead ads. <strong>Fix signal, kill noise, then build.</strong></p>
+
+    <div class="insight warn">
+      <div>
+        <h4>What the data shows</h4>
+        <div class="body">Three persona-split ad sets (Thin Hair, Outgrowth, Grey Hairs / Roots) are still in the account in <code>not_delivering</code> or <code>inactive</code> state, but several individual ads inside them are throwing micro-spend (€0.04 to €87 per ad) without producing clean reads. That fragments the pixel's learning signal and clutters reporting. Compounding that, the Facebook client-side pixel is showing disconnected in Customer Events while CAPI is still firing — exactly the issue Charles flagged on 20 May.</div>
+        <div class="data">
+          <span><strong>Wasted spend in dead ad sets:</strong> ~€524 (Testing tCPA ABO campaign)</span>
+          <span><strong>Pixel EMQ:</strong> 6.1 (target 8+)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tasks">
+
+      <div class="task" data-id="1.1">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[1.1]</span>
+            <span class="task-title">Delete legacy persona ad sets and the tCPA test campaign</span>
+            <span class="badge now">Now</span>
+          </div>
+          <div class="task-body">
+            <p>Meta Ads Manager has three states · <strong>Active · Paused · Deleted</strong>. There is no "Archive" action in Meta (that's Google Campaign Manager 360 terminology). Delete is the correct action here — it removes items from default reporting views while Meta retains the historical data behind the scenes for performance lookups via the Deleted status filter.</p>
+            <p>Before deleting, confirm each item is at zero spend in the last 7 days. Then in Ads Manager: select the row → top toolbar → <strong>three-dot menu</strong> → <strong>Delete</strong> → confirm.</p>
+            <ul>
+              <li><code>Batch #1 | Target Persona: Thin Hair | 21032026</code> — pause first, then delete</li>
+              <li><code>Batch #2 | Target Persona: Outgrowth | 21032026</code> — pause first, then delete</li>
+              <li><code>Grey Hairs - Batch #1</code> — delete</li>
+              <li><code>Thin Hair - Batch #1</code> — delete</li>
+              <li><code>Roots - Batch #1</code> — delete</li>
+              <li><code>[NL/BE] Testing_tCPA_ABO</code> campaign — delete (spent €524 at 1.56x ROAS last cycle, now showing as inactive)</li>
+            </ul>
+            <div class="why"><strong>Why delete and not just leave paused:</strong> Paused items still appear in default Ads Manager views, still get included when filtering by "All" status, and still factor into account-level lookback when Meta evaluates audience overlap. Deleting cleans the workspace and the account-level signals without losing the historical reporting — you can still view deleted items by setting the Status filter to Deleted in Ads Manager.</div>
+            <div class="why"><strong>Recovery note:</strong> Meta's deletion is permanent — once deleted, the item cannot be reactivated. Historical reporting data remains accessible under the Deleted status filter for 7+ years, but the campaign/ad set/ad itself cannot be re-launched in its original form. If you need to rerun any of this creative later, duplicate the ad before deleting, or rebuild from scratch using the deleted creative as reference.</div>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Day 0</div>~5 mins</div>
+      </div>
+
+      <div class="task" data-id="1.2">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[1.2]</span>
+            <span class="task-title">Reinstall client-side pixel via Shopify Customer Events with dedup</span>
+            <span class="badge now">Day 1</span>
+          </div>
+          <div class="task-body">
+            <p>The CAPI side from TripleWhale's server layer has kept reporting accurate, but Meta's algorithm has been optimising on a half-blind feed. Event Match Quality (EMQ) at 6.1 is the ceiling on how well the model can target.</p>
+            <ul>
+              <li>Shopify Admin → Settings → Customer Events → Add custom pixel → name it "Meta Pixel"</li>
+              <li>Paste the Meta base pixel code (from Meta Events Manager → your pixel → Settings → Install code manually)</li>
+              <li>Connect to the correct Meta Business Portfolio (formerly Business Manager) and Pixel ID</li>
+              <li>Set "Customer privacy" permissions on the pixel to All customer data (or per your consent banner config)</li>
+              <li>Fire <code>PageView</code>, <code>ViewContent</code>, <code>AddToCart</code>, <code>InitiateCheckout</code>, <code>Purchase</code> with an <code>event_id</code> parameter matching what TripleWhale sends server-side</li>
+              <li>Verify in Meta Events Manager → your pixel → Test Events tab → browse the store and confirm browser + server events appear as one deduplicated event</li>
+              <li>Schedule install for a low-traffic window (early Saturday EU time)</li>
+            </ul>
+            <div class="why"><strong>Expected lift:</strong> EMQ 6.1 → 8+ on PageView, ATC and IC inside 72hrs. That alone typically pulls 10-15% CPP efficiency on cold traffic as the algorithm gets cleaner identity signal to optimise against.</div>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Day 1</div>Charles</div>
+      </div>
+
+      <div class="task" data-id="1.3">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[1.3]</span>
+            <span class="task-title">Confirm CAPI Purchase event includes value, currency, content_ids</span>
+            <span class="badge now">Day 1</span>
+          </div>
+          <div class="task-body">
+            <p>While the pixel is being installed, verify the CAPI side of TripleWhale is passing all required parameters. Missing <code>value</code> or <code>content_ids</code> at the conversion event prevents Meta from optimising on revenue properly.</p>
+            <ul>
+              <li>Events Manager → Diagnostics — check no warnings on Purchase event</li>
+              <li>Verify dedup window is set to 48hrs (event_id match)</li>
+              <li>Confirm test purchase fires both pixel + CAPI, deduplicated to one</li>
+            </ul>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Day 1</div>~30 mins</div>
+      </div>
+
+      <div class="task" data-id="1.4">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[1.4]</span>
+            <span class="task-title">Verify the domain and configure the 8 Aggregated Event Measurement priorities</span>
+            <span class="badge week">Day 2</span>
+          </div>
+          <div class="task-body">
+            <p>Two parts. Domain verification first, then event priority. Both live in Meta Events Manager.</p>
+            <p><strong>Part A · Verify the domain</strong> (if not already verified)</p>
+            <ul>
+              <li>Meta Business Settings → Brand Safety → Domains → Add → enter <code>densityfiber.com</code></li>
+              <li>Choose verification method · DNS TXT record (cleanest) or HTML file upload</li>
+              <li>Confirm verification status shows "Verified" before configuring AEM</li>
+            </ul>
+            <p><strong>Part B · Aggregated Event Measurement priority</strong></p>
+            <ul>
+              <li>Events Manager → your pixel → Aggregated Event Measurement → Configure Web Events</li>
+              <li>Select the verified domain · then drag the 8 events into priority order (highest priority = top)</li>
+              <li>01 · Purchase</li>
+              <li>02 · InitiateCheckout</li>
+              <li>03 · AddToCart</li>
+              <li>04 · ViewContent</li>
+              <li>05 · PageView</li>
+              <li>06-08 · open slots (reserve for Lead, Subscribe, or future custom)</li>
+              <li>Click Submit · changes take 24-48hrs to propagate</li>
+            </ul>
+            <div class="why"><strong>Why this matters:</strong> Apple's App Tracking Transparency framework means iOS users who opt out of tracking contribute only their highest-priority configured conversion event. If Purchase isn't slot 01, we lose Purchase signal from a meaningful share of NL iPhone traffic, which is the most valuable signal Meta has to optimise on. The other 7 slots act as backup signal for lower-funnel iOS attribution.</div>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Day 2</div>~15 mins + 24hr propagation</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section id="sec-2">
+    <div class="section-head">
+      <div class="section-num">/ 02</div>
+      <h2 class="section-title">Optimise what's already running</h2>
+      <span class="section-tag high">Data-backed only · Day 1–3</span>
+    </div>
+
+    <p class="lede">Before adding 6 new reels and 2 creator concepts, we have to make room. The current Main CBO has <strong>16 active ads but only 2 carrying 68% of spend</strong>. Fourteen are starved. Some should die, three should be promoted, and the room they free up gets the new creative. Nothing is killed on vibes — only on the data window allowing a read.</p>
+
+    <div class="insight">
+      <div>
+        <h4>Last 30d · the three real heroes</h4>
+        <div class="body">
+          <strong>AD 4 - Winner - UGC - 21.03.2026 - Copy</strong> · the strongest economic ad in the entire account.
+          <div class="data">
+            <span>Spend <strong>€285.64</strong></span>
+            <span>Purch <strong>18</strong></span>
+            <span>Rev <strong>€719.10</strong></span>
+            <span>ROAS <strong>2.52x</strong></span>
+            <span>CPP <strong>€15.87</strong></span>
+            <span>Freq <strong>1.14</strong></span>
+            <span>CTR <strong>2.15%</strong></span>
+          </div>
+          <p style="margin-top:10px;"><strong>AD 2 - Kale plekken / uitgroei</strong> · biggest volume driver, fatigue warning lit.</p>
+          <div class="data">
+            <span>Spend <strong>€543.88</strong></span>
+            <span>ROAS <strong>2.01x</strong></span>
+            <span>CPP <strong>€20.92</strong></span>
+            <span>Freq <strong>1.75</strong> ⚠️</span>
+            <span>Imp <strong>39,812</strong></span>
+          </div>
+          <p style="margin-top:10px;"><strong>Claudia UGC Hook 1 V2</strong> · proven in Batch #1, should sit in Main CBO too.</p>
+          <div class="data">
+            <span>Spend <strong>€501.22</strong></span>
+            <span>ROAS <strong>1.99x</strong></span>
+            <span>CPP <strong>€20.05</strong></span>
+            <span>CTR <strong>2.09%</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tasks">
+
+      <div class="task" data-id="2.1">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[2.1]</span>
+            <span class="task-title">Kill 12 underperforming ads in Main CBO that have spent + zero purchases</span>
+            <span class="badge now">Now</span>
+          </div>
+          <div class="task-body">
+            <p>Each has had ~7-30 days of exposure with negligible spend (€1–€20) and zero purchases. Meta is starving them on purpose. Free the impressions for new creative.</p>
+            <ul>
+              <li><code>AD 7 - Grijs haar - POV - 29.03.2026 - Copy</code> (€3.39, 0 purch)</li>
+              <li><code>AD 2 | Annette Beelden | 26012026 - Copy 2</code> (€1.20, 0 purch)</li>
+              <li><code>AD 1 - Winner - UGC - 21.03.2026 - Copy</code> (€1.47, 0 purch — duplicate of better-performing variant)</li>
+              <li><code>AD 5 - Winner - UGC - 21.03.2026 - Copy</code> (€2.05, 0 purch, CPC €2.05)</li>
+              <li><code>AD 16 - Suzan UGC v1 - 19.04.2026 - Copy</code> (€14.99, 0 purch)</li>
+              <li><code>AD 19 - Grijs Compilatie - 27.04.2026</code> (€14.88, 0 purch, CPC €1.14)</li>
+              <li><code>AD 1 | Women Hair Tips | 12022026 - Copy 2</code> (€8.46, 0 purch)</li>
+              <li><code>AD 14 - Grijze haren - Nicole Proces - Copy</code> (€5.71, 0 purch)</li>
+              <li><code>AD 11 - Grijze haren - Suzan Proces - Copy</code> (€5.67, 0 purch)</li>
+              <li><code>AD 15 - Grijze haren - Compilatie - Copy</code> (€2.84, 0 purch)</li>
+              <li><code>AD 8 - Grijs haar - POV - 29.03.2026 - Copy</code> (€4.29, 0 purch)</li>
+              <li><code>AD 2 | TiktokComment X WomenHairTips X Lander 2 - Copy 2</code> (€20.16, 0 purch — CTR 2.59% but no conversions, copy/LP mismatch)</li>
+            </ul>
+            <div class="why"><strong>Why:</strong> Meta's CBO is signalling its preference. Holding starved ads in the set adds noise to the bidding model and steals impression share from creatives that could earn it.</div>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Day 1</div>10 mins</div>
+      </div>
+
+      <div class="task" data-id="2.2">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[2.2]</span>
+            <span class="task-title">Promote Claudia Hook 1 V2 + Claudia Hook 2 V2 into Main CBO</span>
+            <span class="badge now">Day 1</span>
+          </div>
+          <div class="task-body">
+            <p>Both are sitting in the "Creative Batch #1" ad set and have proven themselves. Claudia Hook 1 is the second-highest revenue ad in the entire account (€996.93). Hook 2 has a 2.70x ROAS on smaller spend. Migrate by duplicating the ads into the Main CBO ad set so the consolidation thesis holds.</p>
+            <ul>
+              <li>Duplicate <code>Claudia UGC - Hook 1 - V2</code> into <code>NEW - Main Adset - Consolidated</code></li>
+              <li>Duplicate <code>Claudia UGC - Hook 2 - V2</code> into the same ad set</li>
+              <li>Pause both originals in Batch #1 ad set so spend doesn't double-count</li>
+              <li>Keep AD 2 (Kale Plekken) + AD 4 (UGC) running alongside</li>
+            </ul>
+            <div class="why"><strong>Why:</strong> Consolidating proven winners under one ad set is the entire rationale for CBO. Splitting them across two ad sets at €80/day is the budget fragmentation we were trying to avoid.</div>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Day 1</div>15 mins</div>
+      </div>
+
+      <div class="task" data-id="2.3">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[2.3]</span>
+            <span class="task-title">Refresh the post engagement on the AD 2 Kale Plekken ad — duplicate it</span>
+            <span class="badge week">Day 2</span>
+          </div>
+          <div class="task-body">
+            <p>AD 2 Kale Plekken is the volume hero but Frequency is at 1.75 and climbing. We are not killing it — we are giving it a fresh post ID + creative hash.</p>
+            <ul>
+              <li>Duplicate the ad inside the same ad set (creates new post ID + ad ID)</li>
+              <li>Keep the same exact copy (it is the proven winner — see the copy in 2.4)</li>
+              <li>Keep the same video file</li>
+              <li>Pause the original after 4 days to let the new duplicate inherit the impression share</li>
+            </ul>
+            <div class="why"><strong>Why:</strong> Frequency 1.75 on a 30-day window in a small NL market means the creative-audience overlap is heating up. Fresh post ID resets the auction signal and reactivates creators of the same creative for 5–10 more days. This is the surgical alternative to switching off a proven winner.</div>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Day 2</div>10 mins</div>
+      </div>
+
+      <div class="task" data-id="2.4">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[2.4]</span>
+            <span class="task-title">Standardise the winning ad copy across every new ad in the CBO</span>
+            <span class="badge copy">Copy lock</span>
+          </div>
+          <div class="task-body">
+            <p>Two proven copy variants, paired alternately across new creatives. <strong>Variant A</strong> for thinning-hair / kale plekken angles. <strong>Variant B</strong> for roots / grey-hair angles. Use the headlines, description, and CTA exactly as shown.</p>
+
+            <p style="margin-top:14px;"><strong>Variant A · Thinning hair angle (from the AD 2 Kale Plekken winner)</strong></p>
+            <div class="copy-block">Heb jij last van dunner wordend haar?
+Dan biedt Density Fiber de oplossing.
+Met Density Fiber kun je kale of dunne plekken eenvoudig bedekken voor een voller en natuurlijk resultaat.
+Het werkt heel simpel: breng het aan op de gewenste plekken en je haar is voller voor de komende dagen.
+✅ Bestand tegen zweet, wind en regen
+✅ Geeft niet af op je kussen
+✅ Veilig voor haar en hoofdhuid
+✅ Uitwasbaar met shampoo
+🛍️ Tijdelijk 1 + 1 gratis. Bestel nu en probeer het zelf.</div>
+
+            <p><strong>Variant B · Roots and grey hair angle (from the AD 4 UGC winner)</strong></p>
+            <div class="copy-block">Uitgroei verbergen? Het kan zonder te verven.
+Je herkent het vast: grijze plukken die ineens opvallen. Of je scheiding die verraadt dat het alweer tijd is om je haar te verven.
+Maar elke paar weken naar de kapper kost niet alleen veel geld, het is ook schadelijk voor je haar.
+Gelukkig biedt Density Fiber een snelle en veilige oplossing om uitgroei in een paar seconden te verbergen.
+✅ Bestand tegen zweet, wind en regen
+✅ Geeft niet af op je kussen
+✅ Veilig voor haar en hoofdhuid
+✅ Uitwasbaar met shampoo
+🎁 Density Fiber is tijdelijk 1+1 GRATIS. Probeer het nu zelf.</div>
+
+            <div class="copy-fields">
+              <div><b>Headline 1</b>Tijdelijk 1+1 GRATIS! 💖</div>
+              <div><b>Headline 2</b>Betaal achteraf met Klarna! 💞</div>
+              <div><b>Description</b>Vandaag besteld = morgen in huis!</div>
+              <div><b>CTA</b>Shop Now</div>
+              <div><b>Destination URL</b>https://densityfiber.com/products/density-fiber-women</div>
+              <div><b>Use Variant A for</b>Reels with thinning-hair hooks (Lotte V1, Ad 4 YMP, partnership thinning angles)</div>
+            </div>
+            <div class="why"><strong>Why:</strong> Both copies are proven on at-scale spend (€543 and €285 respectively). Standardising removes variance from the copy layer so we read the creative variable cleanly when launching the 6 new reels.</div>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Reuse</div>everywhere</div>
+      </div>
+
+      <div class="task" data-id="2.5">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[2.5]</span>
+            <span class="task-title">Turn off all Advantage+ creative standard enhancements on hero ads</span>
+            <span class="badge week">Day 2</span>
+          </div>
+          <div class="task-body">
+            <p>Advantage+ creative standard enhancements (visual touch-ups, image animation, music, text generation, image expansion, 3D animation, label additions) can silently mutate proven winners. For ads with known performance at scale, every enhancement must be off so we read true creative output without Meta's mutations layered on top.</p>
+            <ul>
+              <li>Open the ad in Edit mode → scroll to the <strong>Advanced preview</strong> section → expand the <strong>Standard enhancements</strong> panel</li>
+              <li>Toggle OFF each individual enhancement (visual touch-ups, music, image animation, text variations, image expansion, label additions, 3D animation)</li>
+              <li>If a master "Advantage+ creative" toggle is visible at the top, leave it on but with all underlying enhancements off (some accounts won't save the granular state otherwise)</li>
+              <li>Save and re-check on the preview that the ad displays exactly as your source file</li>
+              <li>Apply to: AD 4 UGC, AD 2 Kale Plekken (and its duplicate from 2.3), Claudia Hook 1, Claudia Hook 2, plus all newly uploaded reels</li>
+            </ul>
+            <div class="why"><strong>Why per-ad and not at the ad set level:</strong> Some enhancements default ON when a new ad is added even if the ad set was previously cleaned. Verify at the ad level on every upload.</div>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Day 2</div>~10 mins</div>
+      </div>
+
+      <div class="task" data-id="2.6">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[2.6]</span>
+            <span class="task-title">Confirm AD 17 Suzan v2 stays paused — do not re-enable</span>
+            <span class="badge now">Now</span>
+          </div>
+          <div class="task-body">
+            <p>The duplicate of <code>AD 17 - Suzan UGC v2 - 19.04.2026 - Copy</code> in Main CBO spent €146.20 at €36.55 CPP — 55% above break-even — before being switched off. Status shows inactive. Leave it that way. The original from Batch #2 was even worse at €54.55 CPP.</p>
+            <div class="why"><strong>Why:</strong> The creative reads as a fatigue case rather than an audience issue. Don't reintroduce.</div>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Day 1</div>1 min</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section id="sec-3">
+    <div class="section-head">
+      <div class="section-num">/ 03</div>
+      <h2 class="section-title">Account structure: ABO testing, CBO scaling</h2>
+      <span class="section-tag scale">Day 2–3</span>
+    </div>
+
+    <p class="lede">This locks in the structure that Gino and Charles already aligned on: a single consolidated CBO carries the proven creative, and a small ABO sandbox runs alongside for clean testing of new concepts and audiences. <strong>20-30% of budget in the sandbox, the rest in the scaling CBO.</strong></p>
+
+    <div class="insight good">
+      <div>
+        <h4>The structure we are building toward</h4>
+        <div class="body">
+          <strong>Campaign 1 · [NL] Density Fiber Women | CBO Scale | 20260526</strong> · existing campaign, kept. €60-100/day depending on day-7 read. Advantage campaign budget toggle ON (Meta's current label for CBO).
+          <ul style="margin-top:8px; list-style:none; padding-left:0;">
+            <li style="padding-left:18px; position:relative; padding-top:3px;"><span style="position:absolute; left:0; color:var(--accent-2);">›</span> 1 ad set: <code>NEW - Main Adset - Consolidated</code> (NL, Women 25-55, Advantage+ audience ON, Advantage+ placements with Audience Network excluded)</li>
+            <li style="padding-left:18px; position:relative; padding-top:3px;"><span style="position:absolute; left:0; color:var(--accent-2);">›</span> 6-8 ads max: AD 2 Kale Plekken duplicate, AD 4 UGC, Claudia H1, Claudia H2, plus 2-4 graduates from ABO</li>
+          </ul>
+          <strong style="display:block; margin-top:14px;">Campaign 2 · [NL] Density Fiber Women | ABO Testing Sandbox | 20260526</strong> · new campaign. €20/day total at launch (~25% of total). Advantage campaign budget OFF (so budgets sit at ad-set level).
+          <ul style="margin-top:8px; list-style:none; padding-left:0;">
+            <li style="padding-left:18px; position:relative; padding-top:3px;"><span style="position:absolute; left:0; color:var(--accent-2);">›</span> 3 ad sets · €6-7/day each · 1 concept per set (clean read)</li>
+            <li style="padding-left:18px; position:relative; padding-top:3px;"><span style="position:absolute; left:0; color:var(--accent-2);">›</span> Each set: 2 hook variants of the same concept</li>
+            <li style="padding-left:18px; position:relative; padding-top:3px;"><span style="position:absolute; left:0; color:var(--accent-2);">›</span> Reads at €30-50 spend and 50+ ad set conversions before kill calls</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tasks">
+
+      <div class="task" data-id="3.1">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[3.1]</span>
+            <span class="task-title">Build the ABO Sandbox campaign</span>
+            <span class="badge scale">Day 2</span>
+          </div>
+          <div class="task-body">
+            <p>Mirror the audience and placement settings of the Main CBO ad set so the read is clean. Audience is the variable we are NOT testing here — creative concept is.</p>
+            <ol class="substeps">
+              <li class="substep"><div class="substep-text"><strong>Campaign objective</strong> · Sales (the consolidated 2026 objective covering the legacy Conversions objective) · <strong>Buying type</strong> · Auction · <strong>Advantage campaign budget</strong> · OFF (this is the current label for what used to be called CBO — toggle off because we need per-ad-set budgets)</div></li>
+              <li class="substep"><div class="substep-text"><strong>Conversion location</strong> · Website · <strong>Performance goal</strong> · Maximise number of conversions · <strong>Pixel</strong> · main pixel · <strong>Conversion event</strong> · Purchase</div></li>
+              <li class="substep"><div class="substep-text"><strong>Attribution setting</strong> · 7-day click + 1-day view (matches existing Main CBO so reads are comparable)</div></li>
+              <li class="substep"><div class="substep-text"><strong>Bid strategy</strong> · Highest volume (the current label · formerly "Lowest cost") · no cost cap yet — we need a baseline read first</div></li>
+              <li class="substep"><div class="substep-text"><strong>Audience controls</strong> · Locations · Netherlands · Age 25-55 · Gender · Women · Languages · leave blank · <strong>Advantage+ audience</strong> · ON · Audience suggestions · leave blank (true broad)</div></li>
+              <li class="substep"><div class="substep-text"><strong>Placements</strong> · Advantage+ placements ON · then under Edit placements → exclude Audience Network (it consistently underperforms for DTC, drains budget on low-intent placements)</div></li>
+              <li class="substep"><div class="substep-text"><strong>Budget</strong> · €6-7 daily per ad set (set at ad set level since CBO is off) · campaign total ~€20/day</div></li>
+            </ol>
+            <div class="why"><strong>Why a single ad set wouldn't work:</strong> Sandbox needs concept-by-concept isolation. Running concepts together in one Advantage Campaign Budget set would pool the spend on whichever ad got first-day luck and starve the others before they earned their read. Ad-set-level budgets force equal spend per concept → clean signal.</div>
+            <div class="why"><strong>On Advantage+ audience:</strong> Despite the name, with the toggle ON and no suggestions added, Meta treats this as fully broad targeting (within the demographic constraints you set). The toggle just gives Meta permission to extend beyond any suggestions you add — with none added, behaviour is identical to legacy broad.</div>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Day 2</div>~20 mins</div>
+      </div>
+
+      <div class="task" data-id="3.2">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[3.2]</span>
+            <span class="task-title">Cap the Main CBO at €60/day for the first 7 days post-cleanup</span>
+            <span class="badge scale">Day 3</span>
+          </div>
+          <div class="task-body">
+            <p>Counter-intuitive but correct: after we add 4 new ads (Claudia migration + AD 2 duplicate), the CBO needs a fresh learning window. Pushing budget up before signal stabilises causes Meta to spread it across un-vetted variants.</p>
+            <ul>
+              <li>Day 3-9: hold at <code>€60/day</code></li>
+              <li>Day 10+: scale per protocol in Section 6 if 48hr ROAS ≥ 1.8x</li>
+            </ul>
+            <div class="why"><strong>Why:</strong> Charles' 17 May ping confirmed first-time-above-breakeven (1.72x). The new ads need 5-7 days to find their level before we add budget pressure.</div>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Day 3</div>1 min</div>
+      </div>
+
+      <div class="task" data-id="3.3">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[3.3]</span>
+            <span class="task-title">Park the cost cap experiment</span>
+            <span class="badge week">Day 2</span>
+          </div>
+          <div class="task-body">
+            <p>Gino's 17 May screenshot showed a cost cap campaign at €25 CPP — break-even is €23-24, so the cap is above the break-even line and will likely produce thin ROAS even if it delivers. Leave cost cap testing for after we've proven 2.5x+ on the standard bid strategy. Until then, all new campaigns run on highest volume.</p>
+            <div class="why"><strong>Why:</strong> Cost cap on a recovering account suppresses delivery and creates erratic learning. Once Main CBO blended ROAS holds at 2.2x+ for 14 days, we can graduate one ad set to a €20 cost cap as a scale lever.</div>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Day 2</div>1 min</div>
+      </div>
+
+      <div class="task" data-id="3.4">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[3.4]</span>
+            <span class="task-title">Build retargeting ad set (post-stability)</span>
+            <span class="badge scale">Day 14+</span>
+          </div>
+          <div class="task-body">
+            <p>Once cold-side ROAS holds, add a separate retargeting campaign. Don't build it yet — retargeting on a 178-abandon checkout audience with the bottom-funnel fixes still rolling out is premature. Schedule for day 14 review.</p>
+            <ul>
+              <li>Campaign · Sales · Manual</li>
+              <li>Audience · website visitors last 30d + ATC last 14d, exclude purchasers 60d</li>
+              <li>Creative · social proof + offer reinforcement, NOT the cold-traffic UGC</li>
+              <li>Budget · €15/day to start</li>
+            </ul>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Day 14+</div>30 mins</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section id="sec-4">
+    <div class="section-head">
+      <div class="section-num">/ 04</div>
+      <h2 class="section-title">Launch the 6 new YMP reels</h2>
+      <span class="section-tag creative">Creative · Day 3</span>
+    </div>
+
+    <p class="lede">Six new YMP-edited reels (Ad 1 through Ad 6) are ready. Each is built around a celebrity / stylist secret hook — that's the exact value-frame angle the audit flagged as missing from the library. <strong>Three go straight into the Main CBO as drop-in heroes-in-waiting. Three test in the ABO Sandbox.</strong> Decision below is based on hook structure, body pacing, and where each maps against existing top performers.</p>
+
+    <div class="reel-grid">
+      <table>
+        <thead>
+          <tr>
+            <th>Reel</th><th>Hook angle</th><th>Where it lives</th><th>Copy variant</th><th>Naming convention</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="name">Ad 1<br><span class="small">Celebrity secret</span></td>
+            <td>"How celebs and influencers always keep roots perfectly hidden" → friend stylist secret</td>
+            <td><strong>Main CBO</strong> · strongest hook in batch, mirrors AD 4 UGC structure</td>
+            <td>Variant B</td>
+            <td class="small">REEL-YMP-Ad01-CelebritySecret-BrandHandle-20260526</td>
+          </tr>
+          <tr>
+            <td class="name">Ad 2<br><span class="small">Stopped salon appts</span></td>
+            <td>"This is why I stopped booking salon appointments..." problem-led + friend stylist</td>
+            <td><strong>ABO Sandbox · Set A</strong></td>
+            <td>Variant B</td>
+            <td class="small">REEL-YMP-Ad02-StoppedSalon-BrandHandle-20260526</td>
+          </tr>
+          <tr>
+            <td class="name">Ad 3<br><span class="small">No dye needed</span></td>
+            <td>"Ladies, you really don't need hair dye to hide grey roots" + NY stylist authority frame</td>
+            <td><strong>Main CBO</strong> · authority hook + strong objection-handle</td>
+            <td>Variant B</td>
+            <td class="small">REEL-YMP-Ad03-NoDyeNeededNYStylist-BrandHandle-20260526</td>
+          </tr>
+          <tr>
+            <td class="name">Ad 4<br><span class="small">Pattern interrupt</span></td>
+            <td>"Root sprays are the reason your hair looks 10 years older" + mechanism reveal</td>
+            <td><strong>Main CBO</strong> · strongest pattern interrupt, fits "mechanism reveal" gap</td>
+            <td>Variant A · thinning-friendly</td>
+            <td class="small">REEL-YMP-Ad04-RootSprays10YearsOlder-BrandHandle-20260526</td>
+          </tr>
+          <tr>
+            <td class="name">Ad 5<br><span class="small">I asked my stylist</span></td>
+            <td>"I asked my stylist what she uses between salon appts..." question hook</td>
+            <td><strong>ABO Sandbox · Set B</strong></td>
+            <td>Variant B</td>
+            <td class="small">REEL-YMP-Ad05-AskedStylist-BrandHandle-20260526</td>
+          </tr>
+          <tr>
+            <td class="name">Ad 6<br><span class="small">POV friend</span></td>
+            <td>"POV: my friends skip three salon appointments and nobody noticed" + Vitamin E mechanism</td>
+            <td><strong>ABO Sandbox · Set C</strong></td>
+            <td>Variant B</td>
+            <td class="small">REEL-YMP-Ad06-POVThreeAppointments-BrandHandle-20260526</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="insight">
+      <div>
+        <h4>Why this split</h4>
+        <div class="body">Three reels are dropped into the Main CBO because their hook structures already mirror what's working — they need no validation step, only impression share. Three go to ABO because their hook angles are differentiated enough to read as new concepts (question-led, POV, problem-led narrative). This gives us proven structure in scaling and clean experimentation in testing simultaneously.</div>
+      </div>
+    </div>
+
+    <div class="tasks">
+
+      <div class="task" data-id="4.1">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[4.1]</span>
+            <span class="task-title">QA all six videos before upload</span>
+            <span class="badge now">Day 3</span>
+          </div>
+          <div class="task-body">
+            <p>Last cycle had a text-scale glitch on Ad 4 caught only after re-edit. Run the same check on all six:</p>
+            <ul>
+              <li>First 5 frames clean (no caption pop-in animation)</li>
+              <li>Hook reads in &lt;3 seconds (visible + audible)</li>
+              <li>"Density Fiber" is mentioned + spelled correctly in caption + voiceover</li>
+              <li>BOGO offer mentioned in last 5 seconds</li>
+              <li>9:16 native aspect, captions burned in (do not rely on Meta auto-captions)</li>
+              <li>Audio normalised — VO at -16 LUFS, no peaking</li>
+            </ul>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Day 3</div>~20 mins</div>
+      </div>
+
+      <div class="task" data-id="4.2">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[4.2]</span>
+            <span class="task-title">Upload Ad 1, Ad 3, Ad 4 → Main CBO</span>
+            <span class="badge scale">Day 3</span>
+          </div>
+          <div class="task-body">
+            <p>Drop directly into <code>NEW - Main Adset - Consolidated</code>. The Main CBO ad count after this step: AD 2 (Kale Plekken duplicate) + AD 4 UGC + Claudia H1 + Claudia H2 + Reel 01 + Reel 03 + Reel 04 = <strong>7 active ads</strong>. Inside the 10-20 target window.</p>
+            <ul>
+              <li>Reel 01 · Variant B copy</li>
+              <li>Reel 03 · Variant B copy</li>
+              <li>Reel 04 · Variant A copy (thinning angle)</li>
+              <li>For all three: Headlines, Description, CTA as in 2.4</li>
+              <li>Destination URL: <code>https://densityfiber.com/products/density-fiber-women</code></li>
+              <li>Add UTMs: <code>?utm_source=meta&amp;utm_medium=cpc&amp;utm_campaign=cbo-scale&amp;utm_content={{ad.id}}</code></li>
+              <li>Advantage+ creative standard enhancements → all toggled OFF (see task 2.5 for full process)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Day 3</div>~25 mins</div>
+      </div>
+
+      <div class="task" data-id="4.3">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[4.3]</span>
+            <span class="task-title">Build the 3 ABO Sandbox ad sets with Reels 02, 05, 06</span>
+            <span class="badge scale">Day 3</span>
+          </div>
+          <div class="task-body">
+            <p>One reel per ad set so each concept gets a clean read. Inside each set, run two ad variants of the same reel — one with Variant A copy, one with Variant B — to isolate which copy angle the new hook prefers.</p>
+            <ul>
+              <li><strong>Sandbox Set A</strong> · €6/day · Reel 02 (Stopped Salon) · Var A + Var B</li>
+              <li><strong>Sandbox Set B</strong> · €7/day · Reel 05 (Asked My Stylist) · Var A + Var B</li>
+              <li><strong>Sandbox Set C</strong> · €7/day · Reel 06 (POV Three Appointments) · Var A + Var B</li>
+            </ul>
+            <div class="why"><strong>Read window:</strong> 5-7 days or €30-50 ad set spend (whichever comes first) with at least one purchase to call a winner. Graduates go into Main CBO at next refresh.</div>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Day 3</div>~30 mins</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 5 -->
+  <section id="sec-5">
+    <div class="section-head">
+      <div class="section-num">/ 05</div>
+      <h2 class="section-title">Cassidy + Lotte creator content & partnership ads</h2>
+      <span class="section-tag creative">Creator + Partnership · Day 4–5</span>
+    </div>
+
+    <p class="lede">Gino has sourced two creators with proven content. Cassidy delivered three versions of a roots-cover demo. Lotte delivered two versions of a value-frame "I saved €600" hook. <strong>One of the Cassidy variants runs as a Partnership Ad — Meta's data shows ~19% lower CPA and ~13% higher CTR on partnership posts vs brand-handle. We A/B both versions to confirm.</strong></p>
+
+    <div class="insight">
+      <div>
+        <h4>Strongest variant in each set, scored on hook strength</h4>
+        <div class="body">
+          <strong>Cassidy V3</strong> wins the three Cassidy versions. Opens with "Okay, just look at this difference" + immediate visual demo. V1 starts with the same setup but the phrasing is slightly weaker ("kijk dit"). V2 has a longer wind-up before the visual reveal, which costs hold-rate in the first 3 seconds. Use V3 as the brand-handle ad.<br><br>
+          <strong>Lotte V1</strong> opens with "Okay, this is actually crazy — €1,100 last year, now I save €400-600/year." Hard number frame, immediate stakes. V2 opens softer ("This is for all women..."). V1 leads, V2 sits as B-variant in the ABO.
+        </div>
+      </div>
+    </div>
+
+    <div class="tasks">
+
+      <div class="task" data-id="5.1">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[5.1]</span>
+            <span class="task-title">Get the Partnership Ad permission set up with Cassidy</span>
+            <span class="badge now">Day 4</span>
+          </div>
+          <div class="task-body">
+            <p>This is the gating step for the partnership half of the test. Three permission routes — easiest first.</p>
+            <ol class="substeps">
+              <li class="substep"><div class="substep-text"><strong>Step 1 · Cassidy posts the video to her own IG (or FB) account with the Paid Partnership label tagging Density Fiber.</strong> On her Instagram post → tap the three dots → Edit → "Add paid partnership label" → search and tag <code>@densityfiber</code> → save. The "Paid partnership with Density Fiber" tag must show on the live post before we can run it as a Partnership Ad — without it, the ad creation will reject.</div></li>
+              <li class="substep"><div class="substep-text"><strong>Step 2 · Choose permission route</strong> (pick one):<br>
+              <br>
+              <strong>A — "Allow brand partner to boost" toggle (easiest, fastest)</strong><br>
+              On her tagged post → three dots → Edit → enable "Allow brand partner to boost." We can then promote that single post directly from Density's Ads Manager with no further code or approval.<br>
+              <br>
+              <strong>B — Partnership Ad code (creator-controlled, per-post)</strong><br>
+              On Instagram, she opens her tagged post → three-dot menu → tap Partnership ads → tap Get partnership ad code → generates a 6-digit code · valid 30 days. She sends the code to Gino, who pastes it during ad creation. Best when the creator wants explicit per-campaign control.<br>
+              <br>
+              <strong>C — Account-level access via Partnership Ads Hub (best for ongoing)</strong><br>
+              From Density's Ads Manager → left nav → Advertise → <strong>Partnership Ads Hub</strong> → "Add partnership" (top right) → search for Cassidy's IG handle → Send request. Cassidy receives a notification in her Instagram (Menu → Creator → Partnership ads → Ad partners → Pending requests) and clicks Approve. This grants Density permanent access to run partnership ads from any of her tagged content without further per-post approval.</div></li>
+              <li class="substep"><div class="substep-text"><strong>Step 3 · For this launch, default to Route A.</strong> Single-post, one toggle, live within minutes. Upgrade to Route C if Cassidy delivers more content and the partnership lift is confirmed in week 1's read.</div></li>
+            </ol>
+            <div class="why"><strong>Critical:</strong> Cassidy's Instagram account needs to be a Creator account or a Business account (not Personal) for any of these routes to work. If she's still on a Personal account, she switches via Settings → Account → Switch to professional account. Takes 60 seconds and is free.</div>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Day 4</div>30 mins coordination</div>
+      </div>
+
+      <div class="task" data-id="5.2">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[5.2]</span>
+            <span class="task-title">Build the Partnership Ad in Ads Manager</span>
+            <span class="badge scale">Day 4</span>
+          </div>
+          <div class="task-body">
+            <p>Once permission is in place, build inside the Main CBO ad set.</p>
+            <ul>
+              <li>Inside the existing Main CBO ad set → Create new ad → at the top of the ad setup, toggle <strong>Partnership ad</strong> ON</li>
+              <li>Choose the partnership type · "Use existing post" → paste the URL of Cassidy's tagged post · alternatively, if you used Route B from task 5.1, enter the 6-digit Partnership Ad Code</li>
+              <li>Confirm the "Paid partnership with Density Fiber" label appears in the ad preview · if it doesn't, the creator's tagging step didn't complete properly · go back to 5.1</li>
+              <li>The post body and caption are inherited from Cassidy's original post and cannot be edited — that is the entire point of partnership ads, the creator's voice carries the trust signal</li>
+              <li>The CTA button (Shop Now) is configured at the ad level · destination URL <code>https://densityfiber.com/products/density-fiber-women</code> with UTM tagging</li>
+              <li>Ad name: <code>PARTNERSHIPAD-Cassidy-V3-RootsCover-PartnershipAd-20260528</code></li>
+              <li>Advantage+ creative standard enhancements · all OFF (same as 2.5)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Day 4</div>~15 mins</div>
+      </div>
+
+      <div class="task" data-id="5.3">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[5.3]</span>
+            <span class="task-title">Upload the brand-handle Cassidy variant (V3) for A/B</span>
+            <span class="badge scale">Day 4</span>
+          </div>
+          <div class="task-body">
+            <p>Same Cassidy V3 video, but uploaded as a normal brand-page ad. This is the control vs the Partnership Ad. Both live in Main CBO at the same time so the algorithm splits between them naturally.</p>
+            <ul>
+              <li>Naming: <code>UGC-Cassidy-V3-RootsCover-BrandHandle-20260528</code></li>
+              <li>Copy: <strong>Variant B</strong> (roots / grey hair angle from 2.4)</li>
+              <li>Headlines, Description, CTA, URL: standard set from 2.4</li>
+              <li>Captions burned in on the video itself</li>
+            </ul>
+            <div class="why"><strong>What we're measuring:</strong> The lift attributable to the Partnership Ad mechanic, controlling for creative. Expect 13-19% lower CPP on the partnership variant per Meta benchmarks. Read at €40+ spend each.</div>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Day 4</div>~10 mins</div>
+      </div>
+
+      <div class="task" data-id="5.4">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[5.4]</span>
+            <span class="task-title">Cassidy V1 → ABO Sandbox · Set D</span>
+            <span class="badge scale">Day 4</span>
+          </div>
+          <div class="task-body">
+            <p>Adds a fourth ABO sandbox set. Cassidy V1 reads as a softer alternative variant of the same demo concept — tests whether the hook delta vs V3 matters.</p>
+            <ul>
+              <li>New ad set in ABO Sandbox · €6/day</li>
+              <li>1 ad · Cassidy V1 · Variant B copy</li>
+              <li>Naming: <code>UGC-Cassidy-V1-RootsCover-BrandHandle-20260528</code></li>
+            </ul>
+            <div class="why"><strong>Why V1 instead of V2:</strong> V2 wind-up is longer; V1 mirrors V3 close enough to read as a hook A/B without polluting the partnership test. V2 we hold in reserve.</div>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Day 4</div>~10 mins</div>
+      </div>
+
+      <div class="task" data-id="5.5">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[5.5]</span>
+            <span class="task-title">Lotte V1 → Main CBO direct (high-confidence drop)</span>
+            <span class="badge scale">Day 4</span>
+          </div>
+          <div class="task-body">
+            <p>Lotte V1's "€1,100 / €400-600 saved" hook is the strongest value-frame angle in the entire creator package. It maps to the gap the audit flagged (concrete economic stakes missing from the library). Drop straight into Main CBO.</p>
+            <ul>
+              <li>Naming: <code>UGC-Lotte-V1-1100EuroSaved-BrandHandle-20260528</code></li>
+              <li>Copy: <strong>Variant B</strong> (her angle is roots / uitgroei)</li>
+              <li>Headlines, Description, CTA, URL: standard set</li>
+            </ul>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Day 4</div>~10 mins</div>
+      </div>
+
+      <div class="task" data-id="5.6">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[5.6]</span>
+            <span class="task-title">Lotte V2 → ABO Sandbox · Set E</span>
+            <span class="badge scale">Day 4</span>
+          </div>
+          <div class="task-body">
+            <p>Softer hook variant of the same value-frame concept. Test against V1 to read which opener wins on the same body.</p>
+            <ul>
+              <li>New ad set in ABO Sandbox · €6/day</li>
+              <li>1 ad · Lotte V2 · Variant B copy</li>
+              <li>Naming: <code>UGC-Lotte-V2-1100EuroSaved-BrandHandle-20260528</code></li>
+            </ul>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Day 4</div>~10 mins</div>
+      </div>
+
+      <div class="task" data-id="5.7">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[5.7]</span>
+            <span class="task-title">Post-launch · monitor partnership lift specifically</span>
+            <span class="badge week">Day 8</span>
+          </div>
+          <div class="task-body">
+            <p>At day 4-5 of running, compare partnership vs brand-handle on:</p>
+            <ul>
+              <li>CTR (target: partnership higher by 10%+)</li>
+              <li>CPC (target: partnership lower by 5-10%)</li>
+              <li>CPP (target: partnership lower by 13-19%)</li>
+              <li>Hold rate at 25%/50%/95% video plays</li>
+            </ul>
+            <div class="why"><strong>What we do with the read:</strong> If partnership wins as predicted, scale Cassidy V3 partnership in the CBO. If brand-handle wins, the creator's organic-page authority isn't moving the needle for this audience — we save the partnership effort for a creator with higher follower count.</div>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Day 8</div>15 mins read</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 6 -->
+  <section id="sec-6">
+    <div class="section-head">
+      <div class="section-num">/ 06</div>
+      <h2 class="section-title">Scaling protocol · Day 1 to Day 14</h2>
+      <span class="section-tag scale">Sequence</span>
+    </div>
+
+    <p class="lede">Once everything is live, the scaling is rule-based, not vibes-based. <strong>20% budget increases when ROAS holds, 72hr cool-down between any budget change, no aggressive moves until the new creative slate has 7 days of data.</strong></p>
+
+    <div class="tasks">
+
+      <div class="task" data-id="6.1">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[6.1]</span>
+            <span class="task-title">Budget escalation ladder · Main CBO</span>
+            <span class="badge scale">Day 1–14</span>
+          </div>
+          <div class="task-body">
+            <ul>
+              <li><strong>Day 0-2</strong> · Main CBO at €60/day during cleanup + pixel install. Hold.</li>
+              <li><strong>Day 3</strong> · launch 3 new reels + Cassidy partnership + brand-handle + Lotte V1 into Main CBO. Hold at €60/day.</li>
+              <li><strong>Day 5</strong> · ABO Sandbox launches at €20-26/day (5 ad sets × €5-7). Total account €80-86/day.</li>
+              <li><strong>Day 7</strong> · Read ROAS. If 48hr ROAS ≥ 1.8x on Main CBO → scale to <code>€72/day (+20%)</code>.</li>
+              <li><strong>Day 10</strong> · If still ≥ 1.8x and CPP &lt; €22 → <code>€86/day (+20%)</code>.</li>
+              <li><strong>Day 14</strong> · If still ≥ 2.0x and ABO has produced 1-2 graduates → <code>€100/day</code>. Add the graduates into Main CBO.</li>
+            </ul>
+            <div class="why"><strong>Why 20% and not more:</strong> Each step gives Meta enough new budget to find incremental conversions without breaking the audience model. The 72hr gap absorbs Meta's reporting lag so we don't react to half-baked data.</div>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Rolling</div>5 mins/check</div>
+      </div>
+
+      <div class="task" data-id="6.2">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[6.2]</span>
+            <span class="task-title">Daily decision checklist (evening, ~5 mins)</span>
+            <span class="badge week">Every day</span>
+          </div>
+          <div class="task-body">
+            <p>Replaces the ad-hoc "is it working?" anxiety with a 5-question pulse.</p>
+            <ul>
+              <li>Is 24hr blended ROAS ≥ break-even (1.66x)?</li>
+              <li>Is any single ad in Main CBO at Frequency &gt; 2.0?</li>
+              <li>Is any active ad at €30+ spend, 0 purchases, and 4+ days alive? (kill candidate)</li>
+              <li>Is any ABO ad set at €30+ spend with no purchases? (kill candidate)</li>
+              <li>Is checkout drop-off (IC → P) still ≥ 50%?</li>
+            </ul>
+            <div class="why"><strong>Why a checklist:</strong> Gino's biggest pattern flag was "winners die suddenly with no recovery." This pulse catches the warning signs (rising frequency, stagnating ads) 3-5 days earlier than monthly retros do.</div>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Daily</div>5 mins</div>
+      </div>
+
+      <div class="task" data-id="6.3">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[6.3]</span>
+            <span class="task-title">Weekly creative refresh — 3-5 new ads every 7 days</span>
+            <span class="badge week">Recurring</span>
+          </div>
+          <div class="task-body">
+            <p>Gino is already producing remixes off his own footage library. That's the fastest creative cadence available. Lock the rhythm:</p>
+            <ul>
+              <li>Gino delivers 3-5 new remixes per week (Monday)</li>
+              <li>Charles QA + upload Tuesday-Wednesday</li>
+              <li>YMP produces 2-3 fresh-shoot concepts every 2 weeks (in parallel)</li>
+              <li>All new ads enter via ABO Sandbox first unless they're a direct iteration of a proven winner</li>
+            </ul>
+            <div class="why"><strong>Why this cadence:</strong> US-market competitors that scale fastest on Meta do 5-8 new ads per week. At €80-100/day budget we can't afford that volume on fresh shoots, but Gino's remix volume + YMP shoots gets us to the same cadence at lower cost.</div>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Weekly</div>cadence</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 7 -->
+  <section id="sec-7">
+    <div class="section-head">
+      <div class="section-num">/ 07</div>
+      <h2 class="section-title">CRO follow-through (off Meta)</h2>
+      <span class="section-tag cro">Supporting · Week 1–2</span>
+    </div>
+
+    <p class="lede">Funnel ratios are recovering — IC→P at 53% from 49.9%, LP→ATC at 11.36% from 9.4% — but the abandon checkout flow is still missing two-thirds of its potential. <strong>Klaviyo flows, Apple Pay/Google Pay debug, and the discount-code issue Gino flagged on 20 May all sit here.</strong></p>
+
+    <div class="tasks">
+
+      <div class="task" data-id="7.1">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[7.1]</span>
+            <span class="task-title">Diagnose the missing discount code issue</span>
+            <span class="badge now">Day 1</span>
+          </div>
+          <div class="task-body">
+            <p>Gino flagged on 20 May that customers aren't receiving discount codes — this is the second time. Likely Klaviyo flow misconfiguration or a code generation issue. Investigate before adding more emails on top of a broken foundation.</p>
+            <ul>
+              <li>Klaviyo → Flows → identify which flow is supposed to send the code</li>
+              <li>Check the flow trigger fired for the affected customer (Klaviyo profile view)</li>
+              <li>Check the email reached delivery (not bounced, not in spam)</li>
+              <li>If using unique codes (Shopify discount API): verify the code-generation app/integration is firing</li>
+              <li>If using a static code in the email body: confirm the code is still valid in Shopify Admin → Discounts</li>
+            </ul>
+            <div class="why"><strong>Why it matters for Meta:</strong> Lost discount = lost first-purchase conversion = lost IC→P signal Meta needs to optimise. Fixing this is upstream of every other CRO move.</div>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Day 1</div>30 mins</div>
+      </div>
+
+      <div class="task" data-id="7.2">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[7.2]</span>
+            <span class="task-title">Diagnose the iDeal-not-showing-for-some-users issue</span>
+            <span class="badge now">Day 1</span>
+          </div>
+          <div class="task-body">
+            <p>Same 20 May report — one customer only saw card and Apple Pay, no iDeal. Possible causes:</p>
+            <ul>
+              <li>Geo-detection on the app reordering payments — if the user's IP geo'd outside NL, iDeal would correctly hide</li>
+              <li>Browser/device-specific (iDeal sometimes hidden on certain in-app browsers — Instagram in-app, Facebook in-app)</li>
+              <li>Cart total below or above an iDeal limit (Mollie has minimums)</li>
+              <li>Currency mismatch (iDeal is EUR only)</li>
+            </ul>
+            <ul>
+              <li>Ask the customer for: device type + browser + total cart value</li>
+              <li>Test from an Instagram in-app browser yourself to reproduce</li>
+              <li>Check Shopify Payments / Mollie dashboard for any geo restrictions</li>
+            </ul>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Day 1</div>~30 mins</div>
+      </div>
+
+      <div class="task" data-id="7.3">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[7.3]</span>
+            <span class="task-title">Layer 24h + 72h abandoned checkout emails on top of the 1h</span>
+            <span class="badge week">Week 1</span>
+          </div>
+          <div class="task-body">
+            <p>The 1h Shopify-native email is live. Add two more in Klaviyo to lift IC→P by 2-4 points:</p>
+            <ul>
+              <li><strong>24h email:</strong> subject <code>"Bob, je 1+1 GRATIS wacht nog op je"</code> (or similar with name token). Body: trust badges + 14-day returns + reminder of the BOGO offer + single CTA back to checkout</li>
+              <li><strong>72h email:</strong> subject <code>"Laatste kans op 1+1 GRATIS — dit aanbod sluit binnenkort"</code>. Body: lighter social proof angle + soft urgency. No new discount layered — protects margin.</li>
+              <li>Suppress flow if customer purchases at any point</li>
+              <li>Tracking: UTM-tag the CTAs so we can read recovery revenue cleanly</li>
+            </ul>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Week 1</div>~1.5 hrs</div>
+      </div>
+
+      <div class="task" data-id="7.4">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[7.4]</span>
+            <span class="task-title">Ship the brush bundle option C across product page</span>
+            <span class="badge week">Week 1</span>
+          </div>
+          <div class="task-body">
+            <p>Already aligned with Gino — option C from the 15 May exchange. Brush as upsell on 1+1 selection, free on 2+2.</p>
+            <ul>
+              <li>1+1 selected → "Voeg de precisie-borstel toe voor €5,95"</li>
+              <li>2+2 selected → "Inclusief gratis precisie-borstel ter waarde van €5,95"</li>
+              <li>Stay on the same product page (don't fragment middle-funnel traffic with a new landing page)</li>
+              <li>Track AOV change separately for orders with the bundle pick</li>
+            </ul>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Week 1</div>~2 hrs dev</div>
+      </div>
+
+      <div class="task" data-id="7.5">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[7.5]</span>
+            <span class="task-title">Resolve Google Pay non-display</span>
+            <span class="badge week">Week 1</span>
+          </div>
+          <div class="task-body">
+            <p>Apple Pay is showing, Google Pay is not — confirmed on 16 May. Likely Shopify Payments device-detection. Apple Pay shows on Safari/iOS, Google Pay shows on Chrome/Android. If Charles is testing in Safari, Google Pay won't appear by design — but worth confirming on an Android Chrome session.</p>
+            <ul>
+              <li>Test the checkout on an Android Chrome browser → confirm Google Pay appears</li>
+              <li>If not: Shopify Payments → Manage → Wallets → confirm Google Pay is toggled on</li>
+              <li>If still not: domain may need re-verification</li>
+            </ul>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Week 1</div>20 mins</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 8 -->
+  <section id="sec-8">
+    <div class="section-head">
+      <div class="section-num">/ 08</div>
+      <h2 class="section-title">Kill rules, reporting & the weekly rhythm</h2>
+      <span class="section-tag high">Always-on</span>
+    </div>
+
+    <p class="lede">The last failure mode of the previous cycle was Gino's "winners die suddenly with no recovery" pattern. The real reason wasn't sudden death — it was that under-performers were never killed quickly enough, and the budget never got reallocated to the next hero. <strong>These rules close that loop.</strong></p>
+
+    <div class="tasks">
+
+      <div class="task" data-id="8.1">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[8.1]</span>
+            <span class="task-title">Kill rules — write them down, follow them</span>
+            <span class="badge week">Always-on</span>
+          </div>
+          <div class="task-body">
+            <ul>
+              <li><strong>Cold-traffic ad:</strong> kill if €30+ spent, 0 purchases, &gt; 4 days alive</li>
+              <li><strong>Hero ad:</strong> kill if 7-day ROAS falls below break-even (1.66x) AND CPP is &gt; €28 for 5 consecutive days</li>
+              <li><strong>Hero ad fatigue trigger:</strong> if Frequency hits 2.5+, duplicate the ad (don't kill) — fresh post ID resets signal</li>
+              <li><strong>ABO Sandbox set:</strong> kill the set if €40+ spent, 0 purchases, 7+ days alive</li>
+              <li><strong>Do NOT kill on:</strong> single bad day, low impression volume, weekend dips</li>
+            </ul>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Always</div>discipline</div>
+      </div>
+
+      <div class="task" data-id="8.2">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[8.2]</span>
+            <span class="task-title">Daily Slack ping format (Gino requested)</span>
+            <span class="badge week">Daily</span>
+          </div>
+          <div class="task-body">
+            <p>End-of-day pulse. Keep it disciplined — same 6 lines so Gino reads them at a glance.</p>
+            <ul>
+              <li>Spend (24h): €X</li>
+              <li>Purchases (24h): N</li>
+              <li>ROAS (24h): X.XXx</li>
+              <li>CPP (24h): €X</li>
+              <li>Decisions made today: [list]</li>
+              <li>Watch tomorrow: [1-2 items]</li>
+            </ul>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Daily</div>10 mins</div>
+      </div>
+
+      <div class="task" data-id="8.3">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[8.3]</span>
+            <span class="task-title">Weekly review · Monday morning</span>
+            <span class="badge week">Weekly</span>
+          </div>
+          <div class="task-body">
+            <ul>
+              <li>7-day vs prior 7-day: spend, ROAS, CPP, revenue, purchases</li>
+              <li>Main CBO winners (top 3 by spend), losers (any with 0 purchases at €15+ spend)</li>
+              <li>ABO Sandbox reads — which sets to kill, scale, or migrate to Main CBO</li>
+              <li>Frequency check across all heroes</li>
+              <li>Funnel ratios: LPV/LC, LP→ATC, ATC→IC, IC→P — any moving the wrong way?</li>
+              <li>Next 7 days' creative pipeline (Gino remixes + YMP shoots)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Monday</div>30 mins</div>
+      </div>
+
+      <div class="task" data-id="8.4">
+        <div class="check"></div>
+        <div class="task-content">
+          <div class="task-head">
+            <span class="task-id">[8.4]</span>
+            <span class="task-title">Naming convention — apply to every new ad</span>
+            <span class="badge week">Always</span>
+          </div>
+          <div class="task-body">
+            <p>Inherits the format Gino is already using, with date in YYYYMMDD so ads sort chronologically when you filter Ads Manager by name.</p>
+            <p><code>[FORMAT]-[Creator]-[VariantOrHook]-[Concept]-[Handle]-[YYYYMMDD]</code></p>
+            <ul>
+              <li>FORMAT = REEL / UGC / PARTNERSHIPAD / STATIC / CAROUSEL</li>
+              <li>Creator = Cassidy / Lotte / Claudia / Annette / Suzan / Pearl / YMP-AdNN</li>
+              <li>VariantOrHook = V1 / V2 / Hook1 / Hook2 etc.</li>
+              <li>Concept = short CamelCase (RootsCover, 1100EuroSaved, CelebritySecret)</li>
+              <li>Handle = BrandHandle / PartnershipAd / DarkPost</li>
+              <li>Date = YYYYMMDD launch date</li>
+            </ul>
+            <div class="why"><strong>See Section 09 for the full copy-paste-ready name list</strong> covering every ad going live this cycle.</div>
+          </div>
+        </div>
+        <div class="task-meta"><div class="when">Always</div>convention</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SECTION 9 - NAMING REFERENCE -->
+  <section id="sec-9">
+    <div class="section-head">
+      <div class="section-num">/ 09</div>
+      <h2 class="section-title">Ad naming reference · this cycle</h2>
+      <span class="section-tag high">Copy-paste ready</span>
+    </div>
+
+    <p class="lede">Every new ad going live in this cycle, named to the convention. Format is <code style="background:#faf6e8; border:1px solid var(--rule-soft); padding:1px 6px; font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--accent-2);">[FORMAT]-[Creator]-[VariantOrHook]-[Concept]-[Handle]-[YYYYMMDD]</code> — date in YYYYMMDD so ads sort chronologically when you filter by name in Ads Manager. <strong>Copy each name directly into the Ad Name field on upload.</strong></p>
+
+    <div class="insight">
+      <div>
+        <h4>Why this convention</h4>
+        <div class="body">It lets you filter Ads Manager by creator (find every Cassidy ad), by concept (find every "1100EuroSaved" iteration), by format (find every Partnership Ad), or by week (find everything launched 26 May 2026). It also makes the daily Slack ping legible without screenshots — "REEL04 paused, REEL05 graduated to CBO" reads at a glance.</div>
+      </div>
+    </div>
+
+    <!-- YMP Reels -->
+    <h3 style="font-family:'Fraunces',serif; font-size:22px; font-weight:500; margin:32px 0 14px; padding-bottom:10px; border-bottom:1px solid var(--rule-soft); display:flex; align-items:center; gap:14px;">
+      <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--accent-2); letter-spacing:0.16em;">⏤ BATCH 01</span> The 6 YMP reels
+    </h3>
+
+    <div class="reel-grid">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:60px;">Reel</th>
+            <th>Ad name (copy-paste)</th>
+            <th style="width:140px;">Placement</th>
+            <th style="width:90px;">Copy</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="name">Ad 1</td>
+            <td><code style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink); background:#faf6e8; padding:4px 8px; border:1px solid var(--rule-soft); display:inline-block;">REEL-YMP-Ad01-CelebritySecret-BrandHandle-20260526</code></td>
+            <td><strong>Main CBO</strong></td>
+            <td>Variant B</td>
+          </tr>
+          <tr>
+            <td class="name">Ad 2</td>
+            <td><code style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink); background:#faf6e8; padding:4px 8px; border:1px solid var(--rule-soft); display:inline-block;">REEL-YMP-Ad02-StoppedSalon-BrandHandle-20260526</code></td>
+            <td>ABO Sandbox · Set A</td>
+            <td>Var A + B</td>
+          </tr>
+          <tr>
+            <td class="name">Ad 3</td>
+            <td><code style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink); background:#faf6e8; padding:4px 8px; border:1px solid var(--rule-soft); display:inline-block;">REEL-YMP-Ad03-NoDyeNeededNYStylist-BrandHandle-20260526</code></td>
+            <td><strong>Main CBO</strong></td>
+            <td>Variant B</td>
+          </tr>
+          <tr>
+            <td class="name">Ad 4</td>
+            <td><code style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink); background:#faf6e8; padding:4px 8px; border:1px solid var(--rule-soft); display:inline-block;">REEL-YMP-Ad04-RootSprays10YearsOlder-BrandHandle-20260526</code></td>
+            <td><strong>Main CBO</strong></td>
+            <td>Variant A</td>
+          </tr>
+          <tr>
+            <td class="name">Ad 5</td>
+            <td><code style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink); background:#faf6e8; padding:4px 8px; border:1px solid var(--rule-soft); display:inline-block;">REEL-YMP-Ad05-AskedStylist-BrandHandle-20260526</code></td>
+            <td>ABO Sandbox · Set B</td>
+            <td>Var A + B</td>
+          </tr>
+          <tr>
+            <td class="name">Ad 6</td>
+            <td><code style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink); background:#faf6e8; padding:4px 8px; border:1px solid var(--rule-soft); display:inline-block;">REEL-YMP-Ad06-POVThreeAppointments-BrandHandle-20260526</code></td>
+            <td>ABO Sandbox · Set C</td>
+            <td>Var A + B</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="small" style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--muted); margin-top:8px;">Note: when an ABO set runs both copy variants, append <code style="background:#faf6e8; border:1px solid var(--rule-soft); padding:1px 5px; font-size:11px;">-VarA</code> or <code style="background:#faf6e8; border:1px solid var(--rule-soft); padding:1px 5px; font-size:11px;">-VarB</code> to the end of the name to keep ads distinct. Example: <code style="background:#faf6e8; border:1px solid var(--rule-soft); padding:1px 5px; font-size:11px;">REEL-YMP-Ad02-StoppedSalon-BrandHandle-20260526-VarA</code></p>
+
+    <!-- Cassidy + Lotte -->
+    <h3 style="font-family:'Fraunces',serif; font-size:22px; font-weight:500; margin:36px 0 14px; padding-bottom:10px; border-bottom:1px solid var(--rule-soft); display:flex; align-items:center; gap:14px;">
+      <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--accent-2); letter-spacing:0.16em;">⏤ BATCH 02</span> Cassidy + Lotte creator content
+    </h3>
+
+    <div class="reel-grid">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:120px;">Creator / Variant</th>
+            <th>Ad name (copy-paste)</th>
+            <th style="width:170px;">Placement</th>
+            <th style="width:90px;">Copy</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="name">Cassidy V3<br><span class="small">Partnership</span></td>
+            <td><code style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink); background:#faf6e8; padding:4px 8px; border:1px solid var(--rule-soft); display:inline-block;">PARTNERSHIPAD-Cassidy-V3-RootsCover-PartnershipAd-20260528</code></td>
+            <td><strong>Main CBO</strong> · partnership</td>
+            <td>Creator caption</td>
+          </tr>
+          <tr>
+            <td class="name">Cassidy V3<br><span class="small">Brand handle</span></td>
+            <td><code style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink); background:#faf6e8; padding:4px 8px; border:1px solid var(--rule-soft); display:inline-block;">UGC-Cassidy-V3-RootsCover-BrandHandle-20260528</code></td>
+            <td><strong>Main CBO</strong> · A/B control</td>
+            <td>Variant B</td>
+          </tr>
+          <tr>
+            <td class="name">Cassidy V1<br><span class="small">Hook A/B</span></td>
+            <td><code style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink); background:#faf6e8; padding:4px 8px; border:1px solid var(--rule-soft); display:inline-block;">UGC-Cassidy-V1-RootsCover-BrandHandle-20260528</code></td>
+            <td>ABO Sandbox · Set D</td>
+            <td>Variant B</td>
+          </tr>
+          <tr>
+            <td class="name">Lotte V1<br><span class="small">Direct drop</span></td>
+            <td><code style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink); background:#faf6e8; padding:4px 8px; border:1px solid var(--rule-soft); display:inline-block;">UGC-Lotte-V1-1100EuroSaved-BrandHandle-20260528</code></td>
+            <td><strong>Main CBO</strong></td>
+            <td>Variant B</td>
+          </tr>
+          <tr>
+            <td class="name">Lotte V2<br><span class="small">Hook A/B</span></td>
+            <td><code style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink); background:#faf6e8; padding:4px 8px; border:1px solid var(--rule-soft); display:inline-block;">UGC-Lotte-V2-1100EuroSaved-BrandHandle-20260528</code></td>
+            <td>ABO Sandbox · Set E</td>
+            <td>Variant B</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Optimisation duplicates -->
+    <h3 style="font-family:'Fraunces',serif; font-size:22px; font-weight:500; margin:36px 0 14px; padding-bottom:10px; border-bottom:1px solid var(--rule-soft); display:flex; align-items:center; gap:14px;">
+      <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--accent-2); letter-spacing:0.16em;">⏤ BATCH 03</span> Hero ad duplicates & migrations
+    </h3>
+
+    <div class="reel-grid">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:200px;">Action</th>
+            <th>New ad name</th>
+            <th style="width:140px;">Placement</th>
+            <th style="width:90px;">Copy</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="name">Duplicate AD 2 Kale Plekken<br><span class="small">Task 2.3 · fatigue refresh</span></td>
+            <td><code style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink); background:#faf6e8; padding:4px 8px; border:1px solid var(--rule-soft); display:inline-block;">UGC-Annette-KalePlekken-Uitgroei-BrandHandle-20260526</code></td>
+            <td><strong>Main CBO</strong></td>
+            <td>Variant A</td>
+          </tr>
+          <tr>
+            <td class="name">Migrate Claudia H1 to Main CBO<br><span class="small">Task 2.2</span></td>
+            <td><code style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink); background:#faf6e8; padding:4px 8px; border:1px solid var(--rule-soft); display:inline-block;">UGC-Claudia-Hook1-RootsCover-BrandHandle-20260526</code></td>
+            <td><strong>Main CBO</strong></td>
+            <td>Variant B</td>
+          </tr>
+          <tr>
+            <td class="name">Migrate Claudia H2 to Main CBO<br><span class="small">Task 2.2</span></td>
+            <td><code style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink); background:#faf6e8; padding:4px 8px; border:1px solid var(--rule-soft); display:inline-block;">UGC-Claudia-Hook2-RootsCover-BrandHandle-20260526</code></td>
+            <td><strong>Main CBO</strong></td>
+            <td>Variant B</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Ad set + campaign naming -->
+    <h3 style="font-family:'Fraunces',serif; font-size:22px; font-weight:500; margin:36px 0 14px; padding-bottom:10px; border-bottom:1px solid var(--rule-soft); display:flex; align-items:center; gap:14px;">
+      <span style="font-family:'JetBrains Mono',monospace; font-size:11px; color:var(--accent-2); letter-spacing:0.16em;">⏤ CAMPAIGN + AD SET</span> Structural naming
+    </h3>
+
+    <div class="reel-grid">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:140px;">Level</th>
+            <th style="width:200px;">Element</th>
+            <th>Name</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="name">Campaign</td>
+            <td>Scaling (existing)</td>
+            <td><code style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink); background:#faf6e8; padding:4px 8px; border:1px solid var(--rule-soft); display:inline-block;">[NL] Density Fiber Women | CBO Scale | 20260526</code></td>
+          </tr>
+          <tr>
+            <td class="name">Campaign</td>
+            <td>ABO Sandbox (new)</td>
+            <td><code style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink); background:#faf6e8; padding:4px 8px; border:1px solid var(--rule-soft); display:inline-block;">[NL] Density Fiber Women | ABO Testing Sandbox | 20260526</code></td>
+          </tr>
+          <tr>
+            <td class="name">Ad Set</td>
+            <td>Main CBO (existing)</td>
+            <td><code style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink); background:#faf6e8; padding:4px 8px; border:1px solid var(--rule-soft); display:inline-block;">CBO-Broad-Women25to55-NL-Consolidated-20260526</code></td>
+          </tr>
+          <tr>
+            <td class="name">Ad Set</td>
+            <td>ABO · Set A · Reel 02</td>
+            <td><code style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink); background:#faf6e8; padding:4px 8px; border:1px solid var(--rule-soft); display:inline-block;">ABO-SetA-Reel02-StoppedSalon-Broad-NL-20260526</code></td>
+          </tr>
+          <tr>
+            <td class="name">Ad Set</td>
+            <td>ABO · Set B · Reel 05</td>
+            <td><code style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink); background:#faf6e8; padding:4px 8px; border:1px solid var(--rule-soft); display:inline-block;">ABO-SetB-Reel05-AskedStylist-Broad-NL-20260526</code></td>
+          </tr>
+          <tr>
+            <td class="name">Ad Set</td>
+            <td>ABO · Set C · Reel 06</td>
+            <td><code style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink); background:#faf6e8; padding:4px 8px; border:1px solid var(--rule-soft); display:inline-block;">ABO-SetC-Reel06-POVThreeAppts-Broad-NL-20260526</code></td>
+          </tr>
+          <tr>
+            <td class="name">Ad Set</td>
+            <td>ABO · Set D · Cassidy V1</td>
+            <td><code style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink); background:#faf6e8; padding:4px 8px; border:1px solid var(--rule-soft); display:inline-block;">ABO-SetD-CassidyV1-RootsCover-Broad-NL-20260528</code></td>
+          </tr>
+          <tr>
+            <td class="name">Ad Set</td>
+            <td>ABO · Set E · Lotte V2</td>
+            <td><code style="font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--ink); background:#faf6e8; padding:4px 8px; border:1px solid var(--rule-soft); display:inline-block;">ABO-SetE-LotteV2-1100EuroSaved-Broad-NL-20260528</code></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="insight" style="margin-top:32px;">
+      <div>
+        <h4>Field decoder</h4>
+        <div class="body">
+          <strong style="color:var(--ink);">FORMAT</strong> · how the ad is built · REEL (YMP-edited) / UGC (creator-shot) / PARTNERSHIPAD / STATIC / CAROUSEL<br>
+          <strong style="color:var(--ink);">Creator</strong> · whose face / voice carries the ad · Cassidy / Lotte / Claudia / Annette / Suzan / Pearl / YMP-AdNN (when no on-camera creator)<br>
+          <strong style="color:var(--ink);">VariantOrHook</strong> · V1 / V2 / V3 / Hook1 / Hook2 — distinguishes versions of the same concept<br>
+          <strong style="color:var(--ink);">Concept</strong> · short CamelCase descriptor of the angle · RootsCover / 1100EuroSaved / CelebritySecret / KalePlekken / NoDyeNeeded / etc. Keep under 25 chars.<br>
+          <strong style="color:var(--ink);">Handle</strong> · BrandHandle (runs from Density Fiber page) / PartnershipAd (creator-tagged) / DarkPost (unpublished)<br>
+          <strong style="color:var(--ink);">YYYYMMDD</strong> · launch date · sorts chronologically when filtering Ads Manager by name
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  Density Fiber · <span>Implementation Cycle 01</span> · <span>21 May → 4 Jun 2026</span> · Built on 30d of live account data
+</footer>
+
+<div class="sticky-progress">
+  <div class="ring" id="ring"><span id="ringTxt">0%</span></div>
+  <div>
+    <div style="color: var(--accent); font-size: 9px; letter-spacing: 0.18em;">TASKS COMPLETE</div>
+    <div id="stickyCount" style="color: var(--paper); font-weight: 700;">0 / 0</div>
+  </div>
+  <button class="reset-btn" id="resetBtn">Reset</button>
+</div>
+
+<script>
+  // Task interactions — local state only (Claude.ai artifacts cannot use localStorage)
+  const tasks = document.querySelectorAll('.task');
+  const total = tasks.length;
+  let done = 0;
+
+  function updateProgress() {
+    const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+    const bar = document.getElementById('progBar');
+    const txt = document.getElementById('progPct');
+    const ring = document.getElementById('ring');
+    const ringTxt = document.getElementById('ringTxt');
+    const stickyCount = document.getElementById('stickyCount');
+    if (bar) bar.style.width = pct + '%';
+    if (txt) txt.textContent = done + ' / ' + total;
+    if (ring) ring.style.background = `conic-gradient(var(--accent) ${pct}%, rgba(245,241,232,0.15) ${pct}%)`;
+    if (ringTxt) ringTxt.textContent = pct + '%';
+    if (stickyCount) stickyCount.textContent = done + ' / ' + total;
+  }
+
+  tasks.forEach(task => {
+    task.addEventListener('click', (e) => {
+      // Only toggle if clicking the task itself or the check, not text selection
+      if (window.getSelection().toString()) return;
+      task.classList.toggle('done');
+      done = document.querySelectorAll('.task.done').length;
+      updateProgress();
+    });
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', (e) => {
+    e.stopPropagation();
+    tasks.forEach(t => t.classList.remove('done'));
+    done = 0;
+    updateProgress();
+  });
+
+  updateProgress();
+</script>
+
+</body>
+</html>
