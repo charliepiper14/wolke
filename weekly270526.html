@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Density Fiber · Week in Motion · 27 May 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,800&family=JetBrains+Mono:wght@400;500;700&family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0e0c;
+    --bg-2: #161410;
+    --paper: #f5f1e8;
+    --paper-2: #eee7d4;
+    --ink: #0f0e0c;
+    --rule: #2a2620;
+    --rule-soft: #e6dfd0;
+    --accent: #e8c547;
+    --accent-2: #d94f3a;
+    --accent-3: #2d7d6f;
+    --muted: #8a8275;
+    --green: #4a8a4a;
+    --red: #c2412f;
+    --amber: #d49b1a;
+    --shadow: 0 1px 0 rgba(0,0,0,0.04), 0 12px 30px -10px rgba(15,14,12,0.18);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter Tight', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    background-image:
+      radial-gradient(circle at 20% 0%, rgba(232,197,71,0.06), transparent 40%),
+      radial-gradient(circle at 80% 100%, rgba(45,125,111,0.05), transparent 40%);
+  }
+
+  /* ============ MASTHEAD ============ */
+  .masthead {
+    background: var(--bg);
+    color: var(--paper);
+    padding: 56px 56px 72px;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 4px solid var(--accent);
+  }
+  .masthead::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(245,241,232,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245,241,232,0.025) 1px, transparent 1px);
+    background-size: 32px 32px;
+    pointer-events: none;
+  }
+  .masthead-inner { position: relative; max-width: 1280px; margin: 0 auto; }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .eyebrow::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(245,241,232,0.15);
+  }
+  h1.title {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(40px, 5.4vw, 72px);
+    line-height: 1.04;
+    letter-spacing: -0.018em;
+    margin-bottom: 20px;
+    max-width: 920px;
+  }
+  h1.title em {
+    font-style: italic;
+    font-weight: 400;
+    color: var(--accent);
+  }
+  .subtitle {
+    font-size: 18px;
+    color: rgba(245,241,232,0.75);
+    max-width: 720px;
+    font-weight: 400;
+    line-height: 1.6;
+  }
+  .masthead-meta {
+    margin-top: 40px;
+    display: flex;
+    gap: 36px;
+    flex-wrap: wrap;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: rgba(245,241,232,0.55);
+    letter-spacing: 0.06em;
+  }
+  .masthead-meta span strong {
+    color: var(--paper);
+    font-weight: 500;
+    margin-left: 6px;
+  }
+
+  /* ============ SECTION ============ */
+  .section {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 72px 56px;
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 18px;
+    margin-bottom: 36px;
+    border-bottom: 1px solid var(--rule-soft);
+    padding-bottom: 18px;
+  }
+  .section-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--accent-3);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  h2.section-title {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: clamp(28px, 3.2vw, 40px);
+    letter-spacing: -0.015em;
+    line-height: 1.15;
+  }
+  .section-sub {
+    font-size: 16px;
+    color: var(--muted);
+    margin-left: auto;
+    font-style: italic;
+    font-family: 'Fraunces', serif;
+  }
+
+  /* ============ SCOREBOARD ============ */
+  .scoreboard {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--rule-soft);
+    border: 1px solid var(--rule-soft);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .score-card {
+    background: var(--paper);
+    padding: 28px 24px 24px;
+    position: relative;
+  }
+  .score-card.highlight {
+    background: var(--bg);
+    color: var(--paper);
+  }
+  .score-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .score-card.highlight .score-label {
+    color: var(--accent);
+  }
+  .score-value {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .score-unit {
+    font-family: 'Inter Tight', sans-serif;
+    font-weight: 500;
+    font-size: 18px;
+    color: var(--muted);
+    margin-left: 4px;
+  }
+  .score-card.highlight .score-unit {
+    color: rgba(245,241,232,0.5);
+  }
+  .score-delta {
+    margin-top: 12px;
+    font-size: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--green);
+    font-weight: 500;
+  }
+  .score-delta.neg { color: var(--red); }
+  .score-delta.muted { color: var(--muted); }
+  .score-card.highlight .score-delta { color: var(--accent); }
+  .score-context {
+    margin-top: 8px;
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .score-card.highlight .score-context { color: rgba(245,241,232,0.5); }
+
+  /* ============ ARC / TIMELINE ============ */
+  .arc {
+    position: relative;
+    padding-left: 28px;
+    border-left: 2px solid var(--rule-soft);
+  }
+  .arc-day {
+    position: relative;
+    padding-bottom: 28px;
+  }
+  .arc-day:last-child { padding-bottom: 0; }
+  .arc-day::before {
+    content: '';
+    position: absolute;
+    left: -35px;
+    top: 6px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--paper);
+    border: 2px solid var(--accent-3);
+  }
+  .arc-day.crisis::before { border-color: var(--red); background: var(--red); }
+  .arc-day.win::before { border-color: var(--green); background: var(--green); }
+  .arc-day.scale::before { border-color: var(--accent); background: var(--accent); }
+  .arc-date {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .arc-title {
+    font-family: 'Fraunces', serif;
+    font-size: 19px;
+    font-weight: 500;
+    margin-bottom: 6px;
+    letter-spacing: -0.01em;
+  }
+  .arc-body {
+    font-size: 15px;
+    color: var(--ink);
+    line-height: 1.6;
+    max-width: 760px;
+  }
+  .arc-body code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    background: var(--paper-2);
+    padding: 1px 6px;
+    border-radius: 2px;
+    color: var(--accent-3);
+  }
+
+  /* ============ TABLES ============ */
+  .table-wrap {
+    background: var(--paper);
+    border: 1px solid var(--rule-soft);
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  table.data thead th {
+    background: var(--bg);
+    color: var(--paper);
+    text-align: left;
+    padding: 14px 18px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  table.data thead th.num { text-align: right; }
+  table.data tbody td {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--rule-soft);
+    vertical-align: middle;
+  }
+  table.data tbody tr:last-child td { border-bottom: none; }
+  table.data tbody tr:hover { background: var(--paper-2); }
+  table.data td.num {
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 500;
+  }
+  table.data td.ad-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--ink);
+  }
+  table.data td.tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .tag-pill {
+    display: inline-block;
+    padding: 3px 9px;
+    border-radius: 99px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+  }
+  .tag-pill.hero { background: var(--green); color: white; }
+  .tag-pill.warm { background: var(--accent-3); color: white; }
+  .tag-pill.testing { background: var(--accent); color: var(--ink); }
+  .tag-pill.suppressed { background: var(--red); color: white; }
+  .tag-pill.held { background: var(--paper-2); color: var(--muted); }
+
+  /* ============ TWO COLUMN ============ */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .panel {
+    background: var(--paper);
+    border: 1px solid var(--rule-soft);
+    border-radius: 4px;
+    padding: 32px;
+    box-shadow: var(--shadow);
+  }
+  .panel h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 22px;
+    font-weight: 500;
+    margin-bottom: 18px;
+    letter-spacing: -0.01em;
+  }
+  .panel-body p { margin-bottom: 14px; font-size: 15px; line-height: 1.6; }
+  .panel-body p:last-child { margin-bottom: 0; }
+  .panel-body code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    background: var(--paper-2);
+    padding: 1px 6px;
+    border-radius: 2px;
+  }
+
+  /* ============ DECISION STAIRCASE ============ */
+  .staircase {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .step {
+    background: var(--paper);
+    border: 1px solid var(--rule-soft);
+    border-radius: 4px;
+    padding: 24px 22px;
+    position: relative;
+    transition: transform 0.2s;
+  }
+  .step:hover { transform: translateY(-2px); }
+  .step.active {
+    background: var(--bg);
+    color: var(--paper);
+    border-color: var(--bg);
+  }
+  .step.active .step-day,
+  .step.active .step-action,
+  .step.active .step-budget,
+  .step.active .step-condition { color: var(--paper); }
+  .step.active .step-condition { color: var(--accent); }
+  .step.active .step-budget strong { color: var(--accent); }
+  .step-day {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent-3);
+    margin-bottom: 12px;
+  }
+  .step-action {
+    font-family: 'Fraunces', serif;
+    font-size: 17px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .step-budget {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .step-budget strong { color: var(--accent-3); }
+  .step-condition {
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* ============ INSIGHT BOX ============ */
+  .insight {
+    background: var(--bg);
+    color: var(--paper);
+    border-radius: 4px;
+    padding: 36px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .insight::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: var(--accent);
+  }
+  .insight-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .insight h3 {
+    font-family: 'Fraunces', serif;
+    font-weight: 500;
+    font-size: 26px;
+    line-height: 1.25;
+    margin-bottom: 16px;
+    letter-spacing: -0.01em;
+    max-width: 880px;
+  }
+  .insight p {
+    font-size: 16px;
+    line-height: 1.65;
+    color: rgba(245,241,232,0.85);
+    max-width: 820px;
+  }
+  .insight p + p { margin-top: 12px; }
+
+  /* ============ CALL-OUT BAND ============ */
+  .band {
+    background: var(--bg);
+    color: var(--paper);
+    padding: 64px 56px;
+    margin: 24px 0;
+  }
+  .band-inner { max-width: 1280px; margin: 0 auto; }
+  .band-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    margin-bottom: 14px;
+  }
+  .band h2 {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(28px, 3.4vw, 44px);
+    font-weight: 500;
+    letter-spacing: -0.018em;
+    line-height: 1.15;
+    max-width: 960px;
+  }
+  .band h2 em {
+    color: var(--accent);
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  /* ============ ACTIONS LIST ============ */
+  .actions { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  .action {
+    background: var(--paper);
+    border: 1px solid var(--rule-soft);
+    border-radius: 4px;
+    padding: 22px 28px;
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 28px;
+    align-items: center;
+    box-shadow: var(--shadow);
+  }
+  .action-num {
+    font-family: 'Fraunces', serif;
+    font-size: 32px;
+    font-weight: 500;
+    color: var(--accent-3);
+    letter-spacing: -0.02em;
+  }
+  .action-body h4 {
+    font-family: 'Fraunces', serif;
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .action-body p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .action-when {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--accent-3);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--paper-2);
+    padding: 5px 12px;
+    border-radius: 99px;
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--bg);
+    color: rgba(245,241,232,0.5);
+    padding: 40px 56px;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  footer strong { color: var(--accent); font-weight: 500; }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .masthead, .section, .band { padding-left: 28px; padding-right: 28px; }
+    .scoreboard { grid-template-columns: repeat(2, 1fr); }
+    .two-col { grid-template-columns: 1fr; }
+    .staircase { grid-template-columns: 1fr 1fr; }
+    .action { grid-template-columns: 60px 1fr; }
+    .action-when { grid-column: 2; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ MASTHEAD ============ -->
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="eyebrow">Density Fiber Women · Wednesday Sync</div>
+    <h1 class="title">Week in <em>motion</em>: from de-scale to scale step.</h1>
+    <p class="subtitle">Seven days of structural rebuild has delivered 2.65x blended ROAS on €665 spend, with the new CBO Scale campaign carrying 3.10x. Today the auction is ready for the next budget step. Here is what landed, what is live, and what we do next.</p>
+    <div class="masthead-meta">
+      <span>Account · <strong>Density Fiber Women</strong></span>
+      <span>Period · <strong>20 May to 27 May 2026</strong></span>
+      <span>Prepared for · <strong>Gino Wolke</strong></span>
+      <span>Author · <strong>Charles Piper</strong></span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ SECTION 01 · SCOREBOARD ============ -->
+<section class="section">
+  <div class="section-head">
+    <span class="section-num">01 · Scoreboard</span>
+    <h2 class="section-title">Seven day performance read.</h2>
+    <span class="section-sub">21 to 27 May · seven day rolling window</span>
+  </div>
+
+  <div class="scoreboard">
+    <div class="score-card highlight">
+      <div class="score-label">7-Day Blended ROAS</div>
+      <div class="score-value">2.65<span class="score-unit">x</span></div>
+      <div class="score-delta">Above 1.66x break even</div>
+      <div class="score-context">Account total, all campaigns</div>
+    </div>
+    <div class="score-card">
+      <div class="score-label">7-Day CBO Scale ROAS</div>
+      <div class="score-value">3.10<span class="score-unit">x</span></div>
+      <div class="score-delta">€290 spend, 20 purchases</div>
+      <div class="score-context">New campaign carrying the account</div>
+    </div>
+    <div class="score-card">
+      <div class="score-label">7-Day Spend</div>
+      <div class="score-value">€665</div>
+      <div class="score-delta">40 purchases · €1,765 revenue</div>
+      <div class="score-context">Avg €95/day · CPP €16.63</div>
+    </div>
+    <div class="score-card">
+      <div class="score-label">Yesterday ROAS</div>
+      <div class="score-value">2.86<span class="score-unit">x</span></div>
+      <div class="score-delta">€72 fully deployed, no underspend</div>
+      <div class="score-context">11 purchases · €439 attributed</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 32px;" class="scoreboard">
+    <div class="score-card">
+      <div class="score-label">7-Day ATC → IC</div>
+      <div class="score-value">85.7<span class="score-unit">%</span></div>
+      <div class="score-delta">Recovered post Friday slump</div>
+      <div class="score-context">77 ATC · 66 IC across the week</div>
+    </div>
+    <div class="score-card">
+      <div class="score-label">7-Day IC → Purchase</div>
+      <div class="score-value">60.6<span class="score-unit">%</span></div>
+      <div class="score-delta">Above NL DTC benchmark</div>
+      <div class="score-context">Was 25% during the dip</div>
+    </div>
+    <div class="score-card">
+      <div class="score-label">7-Day Avg Frequency</div>
+      <div class="score-value">1.08</div>
+      <div class="score-delta">No fatigue, room to scale</div>
+      <div class="score-context">Range 1.01 to 1.18 across sets</div>
+    </div>
+    <div class="score-card highlight">
+      <div class="score-label">New Customer Acquisition</div>
+      <div class="score-value">83<span class="score-unit">%</span></div>
+      <div class="score-delta">3 day Shopify · 24 new of 29</div>
+      <div class="score-context">+243% vs prior comparable period</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 32px;" class="panel">
+    <h3>Day by day across the week</h3>
+    <div class="panel-body" style="margin-top: 18px;">
+      <div class="table-wrap" style="box-shadow: none; margin: 0;">
+        <table class="data">
+          <thead>
+            <tr>
+              <th>Day</th>
+              <th>Phase</th>
+              <th class="num">Spend</th>
+              <th class="num">Purch</th>
+              <th class="num">Revenue</th>
+              <th class="num">ROAS</th>
+              <th class="num">CPP</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Wed 21 May</strong></td>
+              <td class="tag"><span class="tag-pill testing">Pre rebuild</span></td>
+              <td class="num">€68.24</td>
+              <td class="num">5</td>
+              <td class="num">€208.70</td>
+              <td class="num"><strong>3.06x</strong></td>
+              <td class="num">€13.65</td>
+            </tr>
+            <tr>
+              <td><strong>Thu 22 May</strong></td>
+              <td class="tag"><span class="tag-pill testing">CBO Scale launch</span></td>
+              <td class="num">€151.80</td>
+              <td class="num">6</td>
+              <td class="num">€275.71</td>
+              <td class="num">1.82x</td>
+              <td class="num">€25.30</td>
+            </tr>
+            <tr>
+              <td><strong>Fri 23 May</strong></td>
+              <td class="tag"><span class="tag-pill suppressed">Fragmentation dip</span></td>
+              <td class="num">€92.61</td>
+              <td class="num">2</td>
+              <td class="num">€99.90</td>
+              <td class="num">1.08x</td>
+              <td class="num">€46.30</td>
+            </tr>
+            <tr>
+              <td><strong>Sat 24 May</strong></td>
+              <td class="tag"><span class="tag-pill suppressed">Correction in flight</span></td>
+              <td class="num">€49.83</td>
+              <td class="num">1</td>
+              <td class="num">€39.95</td>
+              <td class="num">0.80x</td>
+              <td class="num">€49.83</td>
+            </tr>
+            <tr>
+              <td><strong>Sun 25 May</strong></td>
+              <td class="tag"><span class="tag-pill warm">Recovery + step</span></td>
+              <td class="num">€143.44</td>
+              <td class="num">13</td>
+              <td class="num">€579.30</td>
+              <td class="num"><strong>4.04x</strong></td>
+              <td class="num">€11.03</td>
+            </tr>
+            <tr>
+              <td><strong>Mon 26 May</strong></td>
+              <td class="tag"><span class="tag-pill hero">€72 fully deployed</span></td>
+              <td class="num">€153.72</td>
+              <td class="num">11</td>
+              <td class="num">€439.45</td>
+              <td class="num"><strong>2.86x</strong></td>
+              <td class="num">€13.97</td>
+            </tr>
+            <tr>
+              <td><strong>Wed 27 May (so far)</strong></td>
+              <td class="tag"><span class="tag-pill hero">Today</span></td>
+              <td class="num">€5.61</td>
+              <td class="num">2</td>
+              <td class="num">€122.23</td>
+              <td class="num"><strong>21.79x</strong></td>
+              <td class="num">€2.81</td>
+            </tr>
+            <tr style="background: var(--bg); color: var(--paper);">
+              <td><strong>7-DAY TOTAL</strong></td>
+              <td class="tag" style="color: var(--accent);"><strong>21-27 May</strong></td>
+              <td class="num"><strong>€665.25</strong></td>
+              <td class="num"><strong>40</strong></td>
+              <td class="num"><strong>€1,765.24</strong></td>
+              <td class="num"><strong>2.65x</strong></td>
+              <td class="num"><strong>€16.63</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top: 20px; font-style: italic; color: var(--muted); font-size: 14px;">
+        The shape: pre rebuild healthy on smaller spend, launch turbulence Thursday, fragmentation dip Friday and Saturday during the original-vs-rebuild auction competition, recovery from Sunday once originals reclaimed share, and now three days of steady 2.5x+ as the structure has settled.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 02 · WEEK ARC ============ -->
+<section class="section" style="padding-top:0;">
+  <div class="section-head">
+    <span class="section-num">02 · The Arc</span>
+    <h2 class="section-title">What happened across the week.</h2>
+    <span class="section-sub">Eight days, three phases</span>
+  </div>
+
+  <div class="arc">
+    <div class="arc-day">
+      <div class="arc-date">Tue 20 May · audit publish</div>
+      <div class="arc-title">90 day audit handed over, blueprint published</div>
+      <div class="arc-body">36 action items locked into the implementation checklist. Findings: blended 1.83x masking a six week de-scale from 2.06x to 1.54x. Funnel leak at IC to Purchase at 49.9%. €28k unrealised revenue at current spend.</div>
+    </div>
+    <div class="arc-day">
+      <div class="arc-date">Wed 21 to Thu 22 May · structural rebuild</div>
+      <div class="arc-title">12 underperformers killed, CBO Scale campaign created</div>
+      <div class="arc-body">Account cleaned of long tail dragging the bid signal. CBO Scale built with catalogue connection, Cassidy V3 partnership ad uploaded and approved. ABO Sandbox scoped at 2 concepts at <code>€15/set</code> per your call.</div>
+    </div>
+    <div class="arc-day crisis">
+      <div class="arc-date">Fri 23 to Sat 24 May · performance dip + correction</div>
+      <div class="arc-title">Auction fragmentation flagged, originals reclaim share</div>
+      <div class="arc-body">Duplicate competition between originals and rebuilds pushed yesterday ROAS to 1.08x. Your push back on the rebuild pause was data correct, Pearl AD04 stayed paused, Annette + Claudia rebuilds stayed live and recovered. IC to Purchase tracked from 25% back to 50%+.</div>
+    </div>
+    <div class="arc-day win">
+      <div class="arc-date">Sun 25 May · recovery</div>
+      <div class="arc-title">Bank holiday weekend, structure stabilised</div>
+      <div class="arc-body">Account back at 2.53x ROAS over the 3 day post fix window. Annette KalePlekken rebuild leading at €6.08 CPP, 6.57x ROAS. CBO Scale carrying it at 3.33x. Decision to step CBO Scale <code>€60 → €72</code> taken Sunday evening.</div>
+    </div>
+    <div class="arc-day scale">
+      <div class="arc-date">Mon 26 May · first full day at €72</div>
+      <div class="arc-title">Budget fully deployed, ROAS held</div>
+      <div class="arc-body">Critically: <code>€72.62</code> of €72 daily cap, no underspend. Meta concentrating budget on Annette as the auction workhorse. 11 purchases, €439 revenue, 2.86x blended ROAS, 13.97 CPP. Funnel ratios fully recovered. Frequency clean at 1.08.</div>
+    </div>
+    <div class="arc-day scale">
+      <div class="arc-date">Wed 27 May · today</div>
+      <div class="arc-title">48hr rule clears, scale step ready</div>
+      <div class="arc-body">Yesterday was the first full day at €72 fully deployed. Today is the day for the next step. Morning data already shows 21.79x ROAS on €5.61 early spend, mirroring yesterday's pattern.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BAND · INSIGHT 1 ============ -->
+<section class="band">
+  <div class="band-inner">
+    <div class="band-eyebrow">The single most important read this week</div>
+    <h2>The €72 budget hit its ceiling. Meta isn't <em>asking for more, it is ready</em> to absorb more.</h2>
+    <p style="margin-top:24px; font-size:16px; color:rgba(245,241,232,0.75); max-width:880px; line-height:1.65;">For three days post correction the daily budget under-deployed because the auction was concentrating on a narrow set of winners. Yesterday Meta deployed the full €72 at 3.30x ROAS on CBO Scale. That is the signal we have been waiting for. The audience pool can absorb a step, the proven creative is firing, the funnel is converting. Today we step.</p>
+  </div>
+</section>
+
+<!-- ============ SECTION 03 · TOP PERFORMERS ============ -->
+<section class="section">
+  <div class="section-head">
+    <span class="section-num">03 · Top performers</span>
+    <h2 class="section-title">Where the spend is winning, 7 day read.</h2>
+    <span class="section-sub">21 to 27 May · ad level aggregated</span>
+  </div>
+
+  <div class="table-wrap">
+    <table class="data">
+      <thead>
+        <tr>
+          <th>Ad (7-day)</th>
+          <th>Role</th>
+          <th class="num">Spend</th>
+          <th class="num">Purch</th>
+          <th class="num">Rev</th>
+          <th class="num">ROAS</th>
+          <th class="num">CPP</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="ad-name">UGC-Annette-KalePlekken-Uitgroei (rebuild, CBO Scale)</td>
+          <td><span class="tag-pill hero">Star</span></td>
+          <td class="num">€107.51</td>
+          <td class="num">12</td>
+          <td class="num">€521.73</td>
+          <td class="num"><strong>4.85x</strong></td>
+          <td class="num"><strong>€8.96</strong></td>
+        </tr>
+        <tr>
+          <td class="ad-name">AD 2 Kale Plekken Uitgroei (original, old campaign)</td>
+          <td><span class="tag-pill hero">Hero</span></td>
+          <td class="num">€130.98</td>
+          <td class="num">10</td>
+          <td class="num">€384.46</td>
+          <td class="num">2.94x</td>
+          <td class="num">€13.10</td>
+        </tr>
+        <tr>
+          <td class="ad-name">UGC-Claudia-Hook1-RootsCover (rebuild, CBO Scale)</td>
+          <td><span class="tag-pill hero">Hero</span></td>
+          <td class="num">€52.48</td>
+          <td class="num">5</td>
+          <td class="num">€219.75</td>
+          <td class="num"><strong>4.19x</strong></td>
+          <td class="num">€10.50</td>
+        </tr>
+        <tr>
+          <td class="ad-name">Claudia UGC Hook 1 V2 (original, old campaign)</td>
+          <td><span class="tag-pill warm">Solid</span></td>
+          <td class="num">€80.03</td>
+          <td class="num">3</td>
+          <td class="num">€139.85</td>
+          <td class="num">1.75x</td>
+          <td class="num">€26.68</td>
+        </tr>
+        <tr>
+          <td class="ad-name">PARTNERSHIPAD-Cassidy-V3-RootsCover</td>
+          <td><span class="tag-pill suppressed">Suppressed</span></td>
+          <td class="num">€46.20</td>
+          <td class="num">1</td>
+          <td class="num">€59.95</td>
+          <td class="num">1.30x</td>
+          <td class="num">€46.20</td>
+        </tr>
+        <tr>
+          <td class="ad-name">AD 4 Winner UGC (original, old campaign)</td>
+          <td><span class="tag-pill held">Watch</span></td>
+          <td class="num">€55.79</td>
+          <td class="num">0</td>
+          <td class="num">€0</td>
+          <td class="num">·</td>
+          <td class="num">·</td>
+        </tr>
+        <tr>
+          <td class="ad-name">UGC-Pearl-AD04-UGC (rebuild, paused Fri)</td>
+          <td><span class="tag-pill suppressed">Killed</span></td>
+          <td class="num">€66.29</td>
+          <td class="num">1</td>
+          <td class="num">€39.95</td>
+          <td class="num">0.60x</td>
+          <td class="num">€66.29</td>
+        </tr>
+        <tr>
+          <td class="ad-name">UGC-Lotte-V1-1100EuroSaved (new, CBO Scale)</td>
+          <td><span class="tag-pill testing">Reading</span></td>
+          <td class="num">€11.07</td>
+          <td class="num">1</td>
+          <td class="num">€59.95</td>
+          <td class="num"><strong>5.42x</strong></td>
+          <td class="num">€11.07</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="two-col" style="margin-top: 32px;">
+    <div class="panel">
+      <h3>The Annette pattern</h3>
+      <div class="panel-body">
+        <p>Annette KalePlekken rebuild is doing two things at once across the week. €107.51 spend (#2 in account) delivering 12 purchases at <strong>€8.96 CPP and 4.85x ROAS</strong>. The most efficient hero ad in the account by a wide margin.</p>
+        <p>Meta has identified the audience pocket this hook resonates with: thin hair / bald spots messaging on women 35-55. That pocket is what we protect at this stage of scaling, not press. Confirms your Sunday observation, this is the angle to keep iterating on.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>The structural insight</h3>
+      <div class="panel-body">
+        <p>The Claudia H1 rebuild (4.19x) is now outperforming the Claudia H1 original (1.75x) on 7-day data. Same creative, different campaign. The rebuild benefits from the catalogue connected CBO Scale environment where the bid model isn't dragged by historical noise.</p>
+        <p>Net architecture: rebuilds in Scale carrying heavy budget at high efficiency, originals in their proven ad set running residual share. Old campaign at <code>€328</code> / 2.02x, CBO Scale at <code>€291</code> / 3.10x. The new structure is outperforming the old.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top: 32px;" class="panel">
+    <h3>7-Day campaign view</h3>
+    <div class="panel-body" style="margin-top: 14px;">
+      <div class="table-wrap" style="box-shadow: none; margin: 0;">
+        <table class="data">
+          <thead>
+            <tr>
+              <th>Campaign</th>
+              <th class="num">Spend</th>
+              <th class="num">Purch</th>
+              <th class="num">Rev</th>
+              <th class="num">ROAS</th>
+              <th class="num">CPP</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>CBO Scale (new structure)</strong></td>
+              <td class="num">€290.92</td>
+              <td class="num">20</td>
+              <td class="num">€901.33</td>
+              <td class="num"><strong>3.10x</strong></td>
+              <td class="num"><strong>€14.55</strong></td>
+            </tr>
+            <tr>
+              <td>NEW Campaign Structure (old, originals running)</td>
+              <td class="num">€328.16</td>
+              <td class="num">16</td>
+              <td class="num">€664.16</td>
+              <td class="num">2.02x</td>
+              <td class="num">€20.51</td>
+            </tr>
+            <tr>
+              <td>CAM CBO Verkoop (other Hair Fiber campaign)</td>
+              <td class="num">€46.17</td>
+              <td class="num">4</td>
+              <td class="num">€199.75</td>
+              <td class="num">4.33x</td>
+              <td class="num">€11.54</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top: 16px; font-style: italic; color: var(--muted); font-size: 14px;">
+        CBO Scale at 3.10x is delivering 50% more revenue per euro spent than the old campaign structure, and almost identical purchase volume on slightly less spend. The new architecture is doing the heavy lifting.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SECTION 04 · DECISIONS THIS WEEK ============ -->
+<section class="section" style="padding-top:0;">
+  <div class="section-head">
+    <span class="section-num">04 · Decisions</span>
+    <h2 class="section-title">The week ahead, staircase scaling.</h2>
+    <span class="section-sub">20% steps, 48hr reads, no jumps</span>
+  </div>
+
+  <div class="staircase">
+    <div class="step active">
+      <div class="step-day">Wed 27 May · today</div>
+      <div class="step-action">Step CBO Scale daily budget</div>
+      <div class="step-budget">€72 → <strong>€86</strong></div>
+      <div class="step-condition">48hr rule cleared. Yesterday was first full day fully deployed at 3.30x.</div>
+    </div>
+    <div class="step">
+      <div class="step-day">Thu 28 May</div>
+      <div class="step-action">48hr read on the new budget</div>
+      <div class="step-budget">Hold at <strong>€86</strong></div>
+      <div class="step-condition">Watch frequency, funnel ratios, blended ROAS.</div>
+    </div>
+    <div class="step">
+      <div class="step-day">Fri 29 May</div>
+      <div class="step-action">Next step if holding 2.5x+</div>
+      <div class="step-budget">€86 → <strong>€100</strong></div>
+      <div class="step-condition">Meta should be allocating spend cleanly across proven ads.</div>
+    </div>
+    <div class="step">
+      <div class="step-day">Mon 1 Jun</div>
+      <div class="step-action">Horizontal scale assessment</div>
+      <div class="step-budget"><strong>1% Lookalike</strong> dupe</div>
+      <div class="step-condition">Duplicate NEW Main Adset Consolidated on a 90d purchaser LAL. Fresh audience surface without vertical pressure.</div>
+    </div>
+  </div>
+
+  <div style="margin-top: 32px;" class="panel">
+    <h3>Why this shape of scaling, not bigger jumps</h3>
+    <div class="panel-body">
+      <p>Meta's bidding model recalibrates over 48-72 hours after any budget change. A 20% step gives the algorithm enough new budget to find incremental conversions without breaking the prediction model. Larger jumps (50%+) force Meta to fill spend by spreading across less efficient inventory, which historically costs 1.5-2x ROAS for 3 to 5 days while the auction restabilises.</p>
+      <p>The Annette ad is currently doing €16 CPP at scale. Protecting that efficiency means letting the budget step into Meta's existing winning auction position rather than forcing it to find new buyers under spend pressure.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BAND · INSIGHT 2 ============ -->
+<section class="band">
+  <div class="band-inner">
+    <div class="band-eyebrow">The attribution story worth flagging</div>
+    <h2>Meta sees €439 yesterday. Shopify sees <em>€1,057 gross</em> the same day.</h2>
+    <p style="margin-top:24px; font-size:16px; color:rgba(245,241,232,0.75); max-width:880px; line-height:1.65;">The 58% gap is not a problem, it is the signal that brand momentum is now compounding ad spend rather than just reflecting it. Organic, email recovery flows, returning buyers and iOS attribution loss all sit inside that delta. TripleWhale is the source of truth for the blended ROAS, the Meta number is the optimisation signal. Both matter, and right now both are pointing up.</p>
+  </div>
+</section>
+
+<!-- ============ SECTION 05 · ON THE HORIZON ============ -->
+<section class="section">
+  <div class="section-head">
+    <span class="section-num">05 · On the horizon</span>
+    <h2 class="section-title">What needs attention this week.</h2>
+    <span class="section-sub">Beyond the staircase scaling</span>
+  </div>
+
+  <div class="actions">
+    <div class="action">
+      <div class="action-num">01</div>
+      <div class="action-body">
+        <h4>Cassidy V3 partnership ad replacement</h4>
+        <p>Suppressed by Meta delivery (€0.13 / 9 impressions yesterday despite active status). Plan is to launch a brand handle version of the same creative as a clean replacement, partnership ad gets paused. Either creative quality flag or a silent quality ranking drop on the partnership content.</p>
+      </div>
+      <div class="action-when">Wed / Thu</div>
+    </div>
+    <div class="action">
+      <div class="action-num">02</div>
+      <div class="action-body">
+        <h4>ABO Sandbox round 1 launch</h4>
+        <p>Reel 05 (Asked My Stylist) and Reel 06 (POV Three Appointments) at €15 per ad set, 1 video per set, concept level read. Winners graduate into CBO Scale, losers killed at €40 cumulative spend with no purchase.</p>
+      </div>
+      <div class="action-when">Wed</div>
+    </div>
+    <div class="action">
+      <div class="action-num">03</div>
+      <div class="action-body">
+        <h4>Content brief, thin hair angle iterations</h4>
+        <p>Following your call on Sunday, the Annette KalePlekken hook is the strongest converter in the account. Brief 2 thin hair specific remixes off existing creator footage. Pair with the 6 hook frameworks from Sunday's note (stacked value, effort reduction, speed reveal, direct callout, objection led, mechanism reveal).</p>
+      </div>
+      <div class="action-when">Thu / Fri</div>
+    </div>
+    <div class="action">
+      <div class="action-num">04</div>
+      <div class="action-body">
+        <h4>CRO follow through</h4>
+        <p>Reviews block above the fold on PDP (Loox or Judge.me), 2-3 point IC to Purchase lift expected. Post purchase upsell on order confirmation, 5-8% AOV uplift. Add flow exit on AC mail flow excluding anyone who triggered Started Checkout (prevents double email at 48hr).</p>
+      </div>
+      <div class="action-when">Anytime</div>
+    </div>
+    <div class="action">
+      <div class="action-num">05</div>
+      <div class="action-body">
+        <h4>Creator pipeline beyond Cassidy and Lotte</h4>
+        <p>Shortlist 2 to 3 more NL creators in the 30 to 50 age range with thin hair / roots angle authenticity. By the time we are at €100/day, the slate needs a third creator in active rotation to avoid concentrating audience signal on two faces.</p>
+      </div>
+      <div class="action-when">Next 2 weeks</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL BAND ============ -->
+<section class="band">
+  <div class="band-inner">
+    <div class="band-eyebrow">Today's call action</div>
+    <h2>Confirm <em>+20% to €86</em>. Align on the Cassidy replacement and the thin hair content brief. Set the next checkpoint for Friday.</h2>
+    <p style="margin-top:24px; font-size:16px; color:rgba(245,241,232,0.75); max-width:880px; line-height:1.65;">The structure is stable, the bid signal is clean, the proven creative is concentrating spend efficiently. The remaining decisions this week are creative pipeline (Cassidy and thin hair angle) and the timing of the next scale step. Everything else runs on the staircase.</p>
+  </div>
+</section>
+
+<footer>
+  Density Fiber Women · Wednesday Sync · <strong>27 May 2026</strong> · Charles Piper · Account performance 21 to 27 May
+</footer>
+
+</body>
+</html>
